@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Molecular Basis of Inheritance – Quick Revision Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0d1117;
+    --surface:   #161b22;
+    --surface2:  #1c2230;
+    --border:    #2a3245;
+    --text:      #cdd9f0;
+    --muted:     #7d8fa9;
+    --accent1:   #58c4dd;   /* cyan – DNA/structure */
+    --accent2:   #f7b955;   /* amber – scientists/dates */
+    --accent3:   #7ee787;   /* green – genetic material */
+    --accent4:   #ff7b72;   /* red – important terms/errors */
+    --accent5:   #d2a8ff;   /* purple – processes */
+    --accent6:   #ffa657;   /* orange – stats/numbers */
+    --glow1: 0 0 18px #58c4dd33;
+    --glow2: 0 0 18px #f7b95533;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.75;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Background texture ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 40% at 10% 20%, #1a2e4a44 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 90% 80%, #1a3a2a33 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem 6rem;
+  }
+
+  /* ── Hero header ── */
+  .hero {
+    text-align: center;
+    margin-bottom: 3.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    color: var(--accent1);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--accent1) 0%, var(--accent5) 50%, var(--accent3) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+  .hero-sub {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 1rem;
+  }
+
+  /* ── Section card ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.4s ease both;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 12px 12px 0 0;
+  }
+  .card.dna::before    { background: linear-gradient(90deg, var(--accent1), var(--accent5)); }
+  .card.sci::before    { background: linear-gradient(90deg, var(--accent2), var(--accent6)); }
+  .card.rep::before    { background: linear-gradient(90deg, var(--accent3), var(--accent1)); }
+  .card.trans::before  { background: linear-gradient(90deg, var(--accent5), var(--accent4)); }
+  .card.code::before   { background: linear-gradient(90deg, var(--accent6), var(--accent2)); }
+  .card.reg::before    { background: linear-gradient(90deg, var(--accent4), var(--accent6)); }
+  .card.hgp::before    { background: linear-gradient(90deg, var(--accent1), var(--accent3)); }
+  .card.dna-fp::before { background: linear-gradient(90deg, var(--accent2), var(--accent5)); }
+  .card.gm::before     { background: linear-gradient(90deg, var(--accent3), var(--accent5)); }
+  .card.warn::before   { background: var(--accent4); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Section heading ── */
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    margin-bottom: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  h2 .icon { font-size: 1.2rem; }
+
+  h3 {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--accent1);
+    margin: 1.2rem 0 0.5rem;
+    border-left: 3px solid var(--accent1);
+    padding-left: 0.7rem;
+  }
+
+  /* ── Bullet list ── */
+  ul { list-style: none; }
+  ul li {
+    position: relative;
+    padding-left: 1.4rem;
+    margin-bottom: 0.45rem;
+    font-size: 0.965rem;
+  }
+  ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  /* ── Inline highlights ── */
+  .cyan   { color: var(--accent1); font-weight: 600; }
+  .amber  { color: var(--accent2); font-weight: 600; }
+  .green  { color: var(--accent3); font-weight: 600; }
+  .red    { color: var(--accent4); font-weight: 600; }
+  .purple { color: var(--accent5); font-weight: 600; }
+  .orange { color: var(--accent6); font-weight: 600; }
+
+  .tag {
+    display: inline-block;
+    padding: 0.05em 0.55em;
+    border-radius: 4px;
+    font-size: 0.82em;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    vertical-align: middle;
+  }
+  .tag-cyan   { background: #58c4dd22; color: var(--accent1); border: 1px solid #58c4dd44; }
+  .tag-amber  { background: #f7b95522; color: var(--accent2); border: 1px solid #f7b95544; }
+  .tag-green  { background: #7ee78722; color: var(--accent3); border: 1px solid #7ee78744; }
+  .tag-red    { background: #ff7b7222; color: var(--accent4); border: 1px solid #ff7b7244; }
+  .tag-purple { background: #d2a8ff22; color: var(--accent5); border: 1px solid #d2a8ff44; }
+  .tag-orange { background: #ffa65722; color: var(--accent6); border: 1px solid #ffa65744; }
+
+  /* ── Scientist table ── */
+  .sci-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin-top: 0.8rem;
+  }
+  .sci-table th {
+    background: var(--surface2);
+    color: var(--accent2);
+    text-align: left;
+    padding: 0.55rem 0.85rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--border);
+  }
+  .sci-table td {
+    padding: 0.55rem 0.85rem;
+    border-bottom: 1px solid #2a324540;
+    vertical-align: top;
+  }
+  .sci-table tr:last-child td { border-bottom: none; }
+  .sci-table tr:hover td { background: var(--surface2); }
+
+  /* ── DNA sequence mono box ── */
+  .seq-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 2;
+    margin: 0.7rem 0;
+    overflow-x: auto;
+  }
+  .seq-box .label {
+    color: var(--muted);
+    font-size: 0.75rem;
+    display: block;
+    margin-bottom: 0.2rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── Warning / error box ── */
+  .warn-box {
+    background: #ff7b7211;
+    border: 1px solid #ff7b7244;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-top: 0.8rem;
+  }
+  .warn-box .warn-title {
+    color: var(--accent4);
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+  }
+
+  /* ── Stat chips ── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+  }
+  .stat-chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    font-size: 0.88rem;
+  }
+  .stat-chip .num {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.1rem;
+    color: var(--accent6);
+    font-weight: 700;
+    margin-bottom: 0.15rem;
+  }
+  .stat-chip .desc { color: var(--muted); font-size: 0.8rem; }
+
+  /* ── Divider ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0.8rem 0;
+  }
+
+  /* ── process-flow ── */
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    margin: 0.7rem 0;
+  }
+  .flow .step {
+    padding: 0.2em 0.7em;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .flow .arrow { color: var(--muted); font-size: 1.1rem; padding: 0 0.1rem; }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2.5rem;
+    font-size: 0.88rem;
+  }
+  .toc-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+  }
+  .toc a {
+    display: block;
+    color: var(--text);
+    text-decoration: none;
+    padding: 0.18rem 0;
+    transition: color 0.2s;
+  }
+  .toc a:hover { color: var(--accent1); }
+  .toc a span { color: var(--muted); margin-right: 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- ═══ HERO ═══ -->
+  <div class="hero">
+    <p class="hero-eyebrow">Class XII · Biology · Chapter 5</p>
+    <h1>Molecular Basis of Inheritance</h1>
+    <p class="hero-sub">Comprehensive one-shot revision notes — every fact, date, and scientist</p>
+  </div>
+
+  <!-- ═══ TOC ═══ -->
+  <nav class="toc">
+    <p class="toc-title">Contents</p>
+    <a href="#gm"><span>01</span>Genetic Material across Organisms</a>
+    <a href="#dna"><span>02</span>DNA Structure &amp; Polynucleotide Chain</a>
+    <a href="#bond-error"><span>03</span>⚠ The Bond Direction — Exam-Critical</a>
+    <a href="#packaging"><span>04</span>Packaging of DNA (Nucleosome to Chromosome)</a>
+    <a href="#sci"><span>05</span>Scientists, Years &amp; Contributions (Master Table)</a>
+    <a href="#search"><span>06</span>Search for Genetic Material (Griffith → Hershey–Chase)</a>
+    <a href="#rna-world"><span>07</span>RNA World &amp; Why DNA &gt; RNA</a>
+    <a href="#rep"><span>08</span>Replication</a>
+    <a href="#trans"><span>09</span>Transcription</a>
+    <a href="#code"><span>10</span>Genetic Code</a>
+    <a href="#tl"><span>11</span>Translation</a>
+    <a href="#reg"><span>12</span>Regulation of Gene Expression (Lac Operon)</a>
+    <a href="#hgp"><span>13</span>Human Genome Project — Stats &amp; Goals</a>
+    <a href="#fp"><span>14</span>DNA Fingerprinting</a>
+  </nav>
+
+
+  <!-- ═══ 01: GENETIC MATERIAL PER ORGANISM ═══ -->
+  <section class="card gm" id="gm">
+    <h2><span class="icon">🧬</span> Genetic Material — Who has What?</h2>
+    <ul>
+      <li><span class="green">Most organisms (bacteria, plants, animals, humans)</span> → Genetic material = <span class="cyan">DNA</span></li>
+      <li><span class="amber">Some viruses</span> → Genetic material = <span class="purple">RNA</span> (e.g., Tobacco Mosaic Virus, QB bacteriophage)</li>
+      <li><span class="red">Retroviruses</span> → RNA → DNA (reverse flow; process = <em>Reverse Transcription</em>)</li>
+    </ul>
+    <hr class="divider">
+    <ul>
+      <li>DNA functions primarily as a <span class="cyan">storage molecule</span> for genetic information (more stable)</li>
+      <li>RNA functions as <span class="purple">messenger, adapter, structural &amp; catalytic</span> molecule</li>
+      <li>RNA is considered the <span class="green">first genetic material</span> to have evolved; DNA evolved from RNA</li>
+    </ul>
+  </section>
+
+
+  <!-- ═══ 02: DNA STRUCTURE ═══ -->
+  <section class="card dna" id="dna">
+    <h2><span class="icon">🔬</span> DNA Structure &amp; The Polynucleotide Chain</h2>
+
+    <h3>Components of a Nucleotide (3 things)</h3>
+    <ul>
+      <li><span class="cyan">Nitrogenous base</span> + <span class="cyan">Pentose sugar</span> + <span class="cyan">Phosphate group</span></li>
+      <li>Sugar in DNA = <span class="amber">Deoxyribose</span> | Sugar in RNA = <span class="amber">Ribose</span></li>
+    </ul>
+
+    <h3>Nitrogenous Bases</h3>
+    <ul>
+      <li><span class="tag tag-purple">Purines</span> → <span class="purple">Adenine (A)</span> &amp; <span class="purple">Guanine (G)</span> — <em>two-ring structure, larger</em></li>
+      <li><span class="tag tag-green">Pyrimidines</span> → <span class="green">Cytosine (C)</span>, <span class="green">Thymine (T)</span>, <span class="green">Uracil (U)</span> — <em>one-ring structure, smaller</em></li>
+      <li><span class="cyan">C</span> is common to both DNA and RNA</li>
+      <li><span class="amber">Thymine (T)</span> only in DNA | <span class="amber">Uracil (U)</span> only in RNA (replaces T)</li>
+      <li>Uracil's chemical name: <span class="muted">5-methyl uracil</span> when it is Thymine</li>
+    </ul>
+
+    <h3>From Nucleoside → Nucleotide → Dinucleotide → Polynucleotide</h3>
+    <ul>
+      <li><span class="cyan">Nucleoside</span> = Nitrogenous base linked to <span class="orange">1'C</span> of pentose sugar via <span class="red">N-glycosidic linkage</span></li>
+      <li><span class="cyan">Nucleotide</span> = Nucleoside + Phosphate group linked to <span class="orange">5'C</span> via <span class="red">Phosphoester linkage</span></li>
+      <li>Two nucleotides are linked by <span class="red">3'–5' Phosphodiester bond</span> → dinucleotide</li>
+      <li>Many such nucleotides → <span class="purple">Polynucleotide chain</span></li>
+    </ul>
+
+    <h3>Ends of a Polynucleotide Chain</h3>
+    <ul>
+      <li><span class="green">5' end</span> → has a <strong>free phosphate group</strong> at the 5'C of sugar</li>
+      <li><span class="green">3' end</span> → has a <strong>free –OH group</strong> at the 3'C of sugar</li>
+      <li>Backbone = <span class="cyan">Sugar + Phosphate</span> | Bases project inward/outward from backbone</li>
+    </ul>
+
+    <h3>RNA Extra Feature</h3>
+    <ul>
+      <li>RNA has an extra <span class="red">–OH group at 2'C</span> of ribose → makes RNA more reactive &amp; unstable</li>
+    </ul>
+
+    <h3>Double Helix — Salient Features (Watson &amp; Crick, 1953)</h3>
+    <ul>
+      <li>Two polynucleotide chains with <span class="cyan">sugar-phosphate backbone</span>; bases project <em>inward</em></li>
+      <li>The two strands are <span class="purple">anti-parallel</span>: one runs <strong>5'→3'</strong>, the other <strong>3'→5'</strong></li>
+      <li>Bases pair by <span class="green">Hydrogen bonds (H-bonds)</span>:
+        <ul>
+          <li><span class="amber">A pairs with T</span> → <span class="orange">2 H-bonds</span></li>
+          <li><span class="amber">G pairs with C</span> → <span class="orange">3 H-bonds</span></li>
+          <li>Always: <span class="purple">Purine ↔ Pyrimidine</span> → uniform distance between strands</li>
+        </ul>
+      </li>
+      <li>Coiled in a <span class="cyan">right-handed</span> fashion</li>
+      <li>Pitch of helix = <span class="orange">3.4 nm</span>; approx. <span class="orange">10 bp per turn</span></li>
+      <li>Distance between consecutive bp = <span class="orange">0.34 nm</span></li>
+      <li>Base pair stacking also contributes to helical stability</li>
+    </ul>
+
+    <h3>Chargaff's Rule (basis of Watson-Crick model)</h3>
+    <ul>
+      <li>For any double-stranded DNA: <span class="green">A/T = 1</span> and <span class="green">G/C = 1</span></li>
+    </ul>
+
+    <h3>Central Dogma (Francis Crick)</h3>
+    <div class="flow">
+      <span class="step" style="background:#58c4dd22; color:var(--accent1)">DNA</span>
+      <span class="arrow">⟶ replication ⟶</span>
+      <span class="step" style="background:#58c4dd22; color:var(--accent1)">DNA</span>
+      <span class="arrow">⟶ transcription ⟶</span>
+      <span class="step" style="background:#d2a8ff22; color:var(--accent5)">mRNA</span>
+      <span class="arrow">⟶ translation ⟶</span>
+      <span class="step" style="background:#7ee78722; color:var(--accent3)">Protein</span>
+    </div>
+    <ul>
+      <li>In some retroviruses: <span class="red">RNA → DNA</span> (Reverse Transcription)</li>
+    </ul>
+
+    <h3>Key DNA Length Statistics</h3>
+    <div class="stat-grid">
+      <div class="stat-chip"><span class="num">5,386 nt</span><span class="desc">Bacteriophage φX174</span></div>
+      <div class="stat-chip"><span class="num">48,502 bp</span><span class="desc">Bacteriophage lambda</span></div>
+      <div class="stat-chip"><span class="num">4.6 × 10⁶ bp</span><span class="desc">Escherichia coli</span></div>
+      <div class="stat-chip"><span class="num">3.3 × 10⁹ bp</span><span class="desc">Human (haploid)</span></div>
+      <div class="stat-chip"><span class="num">≈ 2.2 m</span><span class="desc">Total DNA length in human cell</span></div>
+      <div class="stat-chip"><span class="num">1.36 mm</span><span class="desc">E. coli DNA length</span></div>
+    </div>
+  </section>
+
+
+  <!-- ═══ 03: BOND DIRECTION — EXAM WARNING ═══ -->
+  <section class="card warn" id="bond-error">
+    <h2><span class="icon">⚠️</span> <span class="red">Exam-Critical: Bond Directions in DNA</span></h2>
+    <div class="warn-box">
+      <p class="warn-title">⛔ WHERE STUDENTS OFTEN GO WRONG</p>
+      <ul>
+        <li>Two nucleotides are joined by a <span class="red">3'–5' Phosphodiester bond</span> — meaning the phosphate bridges the <span class="red">3'OH of one sugar</span> to the <span class="red">5' carbon of the next sugar</span>.</li>
+        <li>The chain is therefore read/synthesized only in the <span class="amber">5'→3' direction</span>.</li>
+        <li>The bond linking base to sugar is an <span class="cyan">N-glycosidic bond</span> (at <span class="orange">1'C</span>).</li>
+        <li>The bond linking phosphate to nucleoside is a <span class="cyan">Phosphoester bond</span> (at <span class="orange">5'C</span>).</li>
+        <li><span class="red">Do NOT confuse:</span>
+          <ul>
+            <li><span class="green">N-glycosidic linkage</span> → base to sugar (1'C)</li>
+            <li><span class="green">Phosphoester linkage</span> → phosphate to sugar 5'C (forms nucleotide)</li>
+            <li><span class="green">3'–5' Phosphodiester bond</span> → links two nucleotides in a chain</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <div class="seq-box" style="margin-top:0.9rem;">
+      <span class="label">CHAIN DIRECTIONALITY — READ CAREFULLY</span>
+      <span style="color:var(--accent3)">5'-Phosphate</span> end
+      ──── [<span style="color:var(--accent1)">Sugar–Base</span>]─<span style="color:var(--accent4)">3'→5' phosphodiester</span>─[<span style="color:var(--accent1)">Sugar–Base</span>] ────
+      <span style="color:var(--accent3)">3'-OH</span> end
+    </div>
+    <ul style="margin-top:0.6rem;">
+      <li>Free <span class="cyan">5'-phosphate</span> at one end (5' end of chain)</li>
+      <li>Free <span class="cyan">3'-OH</span> at the other end (3' end of chain)</li>
+      <li>Polymerization always occurs by adding to the <span class="amber">3'-OH</span> → chain grows <span class="green">5'→3'</span></li>
+    </ul>
+  </section>
+
+
+  <!-- ═══ 04: PACKAGING ═══ -->
+  <section class="card dna" id="packaging">
+    <h2><span class="icon">📦</span> Packaging of DNA Helix</h2>
+    <ul>
+      <li>Human DNA per cell ≈ <span class="orange">2.2 m</span> long vs nucleus diameter ≈ <span class="orange">10⁻⁶ m</span> → must be compacted enormously</li>
+    </ul>
+
+    <h3>In Prokaryotes (e.g., E. coli)</h3>
+    <ul>
+      <li>No defined nucleus; DNA held in a region called <span class="cyan">Nucleoid</span></li>
+      <li>DNA (negatively charged) + positively charged proteins → large loops held by proteins</li>
+    </ul>
+
+    <h3>In Eukaryotes</h3>
+    <ul>
+      <li>Positively charged basic proteins = <span class="amber">Histones</span> (rich in <span class="green">Lysine</span> &amp; <span class="green">Arginine</span>, both positively charged amino acids)</li>
+      <li>8 histone molecules → <span class="cyan">Histone Octamer</span></li>
+      <li>Negatively charged DNA wraps around histone octamer → <span class="purple">Nucleosome</span></li>
+      <li>One nucleosome = <span class="orange">~200 bp</span> of DNA</li>
+      <li>Nucleosomes are the repeating unit of <span class="cyan">Chromatin</span></li>
+      <li>Appearance under EM = <span class="green">"Beads-on-String"</span></li>
+      <li>Chromatin fibers → coil &amp; condense at <span class="amber">metaphase</span> → <span class="purple">Chromosomes</span></li>
+      <li>Higher-level packaging needs <span class="red">Non-Histone Chromosomal (NHC) proteins</span></li>
+    </ul>
+
+    <h3>Types of Chromatin</h3>
+    <ul>
+      <li><span class="cyan">Euchromatin</span> = loosely packed, stains light → <span class="green">transcriptionally ACTIVE</span></li>
+      <li><span class="red">Heterochromatin</span> = densely packed, stains dark → <span class="red">transcriptionally INACTIVE</span></li>
+    </ul>
+  </section>
+
+
+  <!-- ═══ 05: SCIENTISTS TABLE ═══ -->
+  <section class="card sci" id="sci">
+    <h2><span class="icon">🔭</span> Scientists, Years &amp; Contributions</h2>
+    <table class="sci-table">
+      <thead>
+        <tr>
+          <th>Scientist(s)</th>
+          <th>Year</th>
+          <th>Field</th>
+          <th>Contribution</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="amber">Friedrich Meischer</span></td>
+          <td class="tag tag-orange">1869</td>
+          <td>Biochemistry</td>
+          <td>First identified DNA as an acidic substance in the nucleus; named it <span class="cyan">"Nuclein"</span></td>
+        </tr>
+        <tr>
+          <td><span class="amber">Frederick Griffith</span></td>
+          <td class="tag tag-orange">1928</td>
+          <td>Microbiology</td>
+          <td>Discovered the <span class="cyan">Transforming Principle</span> using <em>Streptococcus pneumoniae</em> in mice. Showed R strain becomes virulent when mixed with heat-killed S strain.</td>
+        </tr>
+        <tr>
+          <td><span class="amber">Oswald Avery, Colin MacLeod, Maclyn McCarty</span></td>
+          <td class="tag tag-orange">1933–44</td>
+          <td>Biochemistry / Genetics</td>
+          <td>Biochemically identified the transforming principle as <span class="cyan">DNA</span>. Showed proteases and RNases didn't stop transformation; DNase did. (Not all scientists were initially convinced.)</td>
+        </tr>
+        <tr>
+          <td><span class="amber">Alfred Hershey &amp; Martha Chase</span></td>
+          <td class="tag tag-orange">1952</td>
+          <td>Virology / Genetics</td>
+          <td><span class="green">Unequivocal proof</span> that DNA is the genetic material. Used radioactive <span class="cyan">³²P (in DNA)</span> and <span class="red">³⁵S (in protein)</span> to track what enters bacteria from bacteriophages. Only ³²P (DNA) entered the cells.</td>
+        </tr>
+        <tr>
+          <td><span class="amber">James Watson &amp; Francis Crick</span></td>
+          <td class="tag tag-orange">1953</td>
+          <td>Molecular Biology / Physics</td>
+          <td>Proposed the famous <span class="cyan">Double Helix model</span> of DNA; proposed semiconservative replication</td>
+        </tr>
+        <tr>
+          <td><span class="amber">Maurice Wilkins &amp; Rosalind Franklin</span></td>
+          <td class="tag tag-orange">~1952–53</td>
+          <td>X-ray Crystallography</td>
+          <td>Produced <span class="cyan">X-ray diffraction data</span> of DNA used by Watson &amp; Crick to build the double helix model</td>
+        </tr>
+        <tr>
+          <td><span class="amber">Erwin Chargaff</span></td>
+          <td class="tag tag-orange">Before 1953</td>
+          <td>Biochemistry</td>
+          <td>Observed <span class="cyan">Chargaff's Rules</span>: A=T and G=C in any double-stranded DNA (ratio = 1)</td>
+        </tr>
+        <tr>
+          <td><span class="amber">Francis Crick</span></td>
+          <td class="tag tag-orange">After 1953</td>
+          <td>Molecular Biology</td>
+          <td>Proposed the <span class="cyan">Central Dogma</span> (DNA → RNA → Protein) and postulated existence of the <span class="purple">tRNA adapter molecule</span></td>
+        </tr>
+        <tr>
+          <td><span class="amber">Matthew Meselson &amp; Franklin Stahl</span></td>
+          <td class="tag tag-orange">1958</td>
+          <td>Molecular Biology</td>
+          <td>Proved <span class="cyan">Semiconservative DNA replication</span> in <em>E. coli</em> using <span class="green">¹⁵N / ¹⁴N isotopes</span> in CsCl density gradient centrifugation</td>
+        </tr>
+        <tr>
+          <td><span class="amber">Taylor &amp; colleagues</span></td>
+          <td class="tag tag-orange">1958</td>
+          <td>Plant Biology / Genetics</td>
+          <td>Proved semiconservative replication in <em>Vicia faba</em> (faba beans) chromosomes using radioactive thymidine</td>
+        </tr>
+        <tr>
+          <td><span class="amber">George Gamow</span></td>
+          <td class="tag tag-orange">1950s</td>
+          <td>Physics (applied to genetics)</td>
+          <td>Proposed the <span class="cyan">triplet codon</span> hypothesis — argued that 4 bases coding for 20 amino acids needs a 3-base combination (4³ = 64 codons)</td>
+        </tr>
+        <tr>
+          <td><span class="amber">Har Gobind Khorana</span></td>
+          <td class="tag tag-orange">1960s</td>
+          <td>Organic Chemistry / Biochemistry</td>
+          <td>Chemical method to synthesize RNA with defined base combinations (homopolymers &amp; copolymers) → helped prove triplet codon</td>
+        </tr>
+        <tr>
+          <td><span class="amber">Marshall Nirenberg</span></td>
+          <td class="tag tag-orange">1960s</td>
+          <td>Biochemistry</td>
+          <td>Cell-free system for protein synthesis → helped decipher the full <span class="cyan">genetic code</span></td>
+        </tr>
+        <tr>
+          <td><span class="amber">Severo Ochoa</span></td>
+          <td class="tag tag-orange">1960s</td>
+          <td>Biochemistry</td>
+          <td>Discovered <span class="cyan">polynucleotide phosphorylase</span> enzyme — polymerizes RNA with defined sequences in a template-independent manner</td>
+        </tr>
+        <tr>
+          <td><span class="amber">François Jacob &amp; Jacques Monod</span></td>
+          <td class="tag tag-orange">1960s</td>
+          <td>Genetics / Biochemistry</td>
+          <td>Elucidated the <span class="cyan">Lac Operon</span> — first transcriptionally regulated system. Jacob = Geneticist; Monod = Biochemist.</td>
+        </tr>
+        <tr>
+          <td><span class="amber">Frederick Sanger</span></td>
+          <td class="tag tag-orange">Pre-1990</td>
+          <td>Biochemistry</td>
+          <td>Developed method for <span class="cyan">DNA sequencing</span> (used in HGP) AND earlier for determining amino acid sequences in proteins</td>
+        </tr>
+        <tr>
+          <td><span class="amber">Alec Jeffreys</span></td>
+          <td class="tag tag-orange">1984</td>
+          <td>Genetics / Forensic Science</td>
+          <td>Initially developed <span class="cyan">DNA Fingerprinting</span> technique using VNTR (Variable Number of Tandem Repeats) as probe</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+
+  <!-- ═══ 06: SEARCH FOR GENETIC MATERIAL ═══ -->
+  <section class="card sci" id="search">
+    <h2><span class="icon">🧪</span> Search for Genetic Material</h2>
+
+    <h3>Griffith's Experiment (1928) — Transforming Principle</h3>
+    <ul>
+      <li>Organism: <span class="cyan">Streptococcus pneumoniae</span> (causes pneumonia)</li>
+      <li><span class="green">S strain</span> = Smooth, shiny colonies → has <span class="amber">polysaccharide coat</span> → <span class="red">VIRULENT</span> (kills mice)</li>
+      <li><span class="red">R strain</span> = Rough colonies → NO coat → <span class="green">NON-VIRULENT</span> (mice live)</li>
+      <li>Key result: Heat-killed S + live R → <span class="red">mice DIE</span>; living S bacteria recovered from dead mice</li>
+      <li>Conclusion: Some <span class="amber">"transforming principle"</span> from heat-killed S converted R into virulent S</li>
+      <li>Biochemical nature of the principle was NOT identified by Griffith</li>
+    </ul>
+
+    <h3>Avery, MacLeod &amp; McCarty (1933–44) — Biochemical Characterization</h3>
+    <ul>
+      <li>Purified proteins, DNA, RNA from heat-killed S cells and tested each on live R cells</li>
+      <li><span class="cyan">DNA alone</span> transformed R → S</li>
+      <li>Proteases (digest proteins) → transformation NOT stopped</li>
+      <li>RNases (digest RNA) → transformation NOT stopped</li>
+      <li><span class="red">DNase (digests DNA)</span> → transformation <span class="red">STOPPED</span> → DNA is the genetic material</li>
+      <li>Not all biologists were initially convinced</li>
+    </ul>
+
+    <h3>Hershey &amp; Chase (1952) — Definitive Proof</h3>
+    <ul>
+      <li>Worked with <span class="cyan">bacteriophages</span> (viruses that infect bacteria)</li>
+      <li><span class="green">³²P</span> (radioactive phosphorus) → labels <span class="green">DNA</span> (DNA has P; protein does not)</li>
+      <li><span class="red">³⁵S</span> (radioactive sulfur) → labels <span class="red">protein</span> (protein has S; DNA does not)</li>
+      <li>Phages with <span class="green">³²P-DNA</span> → infected bacteria → <span class="green">bacteria were radioactive</span> → DNA entered the cell</li>
+      <li>Phages with <span class="red">³⁵S-protein</span> → infected bacteria → <span class="red">bacteria were NOT radioactive</span> → protein stayed outside</li>
+      <li>After infection: viral coats removed by blender; particles separated by centrifugation</li>
+      <li>Conclusion: <span class="amber">DNA is the genetic material</span> passed from virus to bacteria</li>
+    </ul>
+
+    <h3>Criteria for a Molecule to be Genetic Material</h3>
+    <ul>
+      <li>Must be able to <span class="cyan">replicate</span> (generate its own copies)</li>
+      <li>Must be <span class="green">chemically and structurally stable</span></li>
+      <li>Must allow <span class="purple">slow mutations</span> for evolution</li>
+      <li>Must be able to <span class="amber">express itself</span> as Mendelian characters</li>
+    </ul>
+  </section>
+
+
+  <!-- ═══ 07: RNA WORLD ═══ -->
+  <section class="card rep" id="rna-world">
+    <h2><span class="icon">🌐</span> RNA World &amp; DNA vs RNA Stability</h2>
+    <ul>
+      <li><span class="green">RNA was the FIRST genetic material</span> — evidence: essential life processes (metabolism, translation, splicing) evolved around RNA</li>
+      <li>RNA acted as both <span class="cyan">genetic material AND catalyst</span> (ribozymes)</li>
+      <li>DNA <span class="amber">evolved from RNA</span> with chemical modifications making it more stable</li>
+    </ul>
+
+    <h3>Why DNA is a Better Genetic Material than RNA</h3>
+    <ul>
+      <li>RNA has <span class="red">2'-OH group</span> at every nucleotide → makes it reactive &amp; easily degradable</li>
+      <li>RNA is catalytic → reactive → <span class="red">UNSTABLE</span></li>
+      <li>DNA is <span class="green">less reactive</span> → structurally more stable</li>
+      <li>Thymine (in DNA) in place of Uracil (in RNA) → <span class="green">additional stability to DNA</span></li>
+      <li>DNA's double-stranded nature → can be repaired (if one strand damaged, other acts as template)</li>
+      <li>RNA mutates faster (unstable) → viruses with RNA genomes evolve faster</li>
+    </ul>
+
+    <h3>Why RNA is Better for Information Transmission</h3>
+    <ul>
+      <li>RNA can <span class="cyan">directly code for proteins</span> → easily expresses characters</li>
+      <li>The protein synthesis machinery evolved around RNA</li>
+    </ul>
+  </section>
+
+
+  <!-- ═══ 08: REPLICATION ═══ -->
+  <section class="card rep" id="rep">
+    <h2><span class="icon">🔁</span> DNA Replication</h2>
+
+    <h3>Semiconservative Model (Watson &amp; Crick, 1953)</h3>
+    <ul>
+      <li>Both strands separate and each acts as a template for new strand synthesis</li>
+      <li>Result: each daughter DNA has <span class="cyan">one parental + one new strand</span></li>
+    </ul>
+
+    <h3>Meselson &amp; Stahl Experiment (1958) — Proof</h3>
+    <ul>
+      <li>Grew <em>E. coli</em> in medium with <span class="amber">¹⁵NH₄Cl</span> (heavy nitrogen) for many generations → ¹⁵N incorporated into DNA</li>
+      <li>Transferred to normal <span class="green">¹⁴NH₄Cl</span> medium; samples taken at intervals</li>
+      <li>DNA separated by <span class="cyan">CsCl density gradient centrifugation</span> (¹⁵N ≠ radioactive; separated by density only)</li>
+      <li>After <span class="orange">1 generation (20 min)</span>: <span class="amber">Hybrid/intermediate density</span> DNA only</li>
+      <li>After <span class="orange">2 generations (40 min)</span>: Equal amounts of <span class="green">light (¹⁴N)</span> + <span class="amber">hybrid</span> DNA</li>
+      <li>This confirmed <span class="green">Semiconservative</span> replication</li>
+    </ul>
+
+    <h3>Machinery &amp; Enzymes of Replication</h3>
+    <ul>
+      <li>Main enzyme: <span class="cyan">DNA-dependent DNA Polymerase</span> → uses DNA template, polymerizes deoxynucleotides</li>
+      <li>Polymerization direction: ONLY <span class="amber">5'→3'</span></li>
+      <li>Rate in <em>E. coli</em>: <span class="orange">~2000 bp/second</span>; completes in <span class="orange">~18 minutes</span> (for 4.6 × 10⁶ bp)</li>
+      <li>High accuracy required — errors → mutations</li>
+      <li>Deoxyribonucleoside triphosphates = substrates AND energy source (high-energy terminal phosphates, like ATP)</li>
+      <li>Long DNA cannot separate entirely → replication occurs at <span class="cyan">Replication Fork</span></li>
+      <li><span class="green">Leading strand</span>: template polarity 3'→5' → replication is <span class="green">CONTINUOUS</span></li>
+      <li><span class="red">Lagging strand</span>: template polarity 5'→3' → replication is <span class="red">DISCONTINUOUS</span> (fragments formed)</li>
+      <li>Fragments joined by <span class="amber">DNA Ligase</span></li>
+      <li>DNA polymerase cannot initiate replication on its own</li>
+      <li>Replication starts at a specific region: <span class="cyan">Origin of Replication</span></li>
+      <li>For propagating DNA in recombinant DNA procedures, a <span class="purple">vector</span> is needed (provides origin of replication)</li>
+      <li>In eukaryotes, replication occurs at <span class="amber">S-phase</span> of cell cycle</li>
+      <li>Failure of cell division after DNA replication → <span class="red">Polyploidy</span> (chromosomal anomaly)</li>
+    </ul>
+  </section>
+
+
+  <!-- ═══ 09: TRANSCRIPTION ═══ -->
+  <section class="card trans" id="trans">
+    <h2><span class="icon">📋</span> Transcription</h2>
+    <ul>
+      <li>Process of copying genetic info from <span class="cyan">one DNA strand → RNA</span></li>
+      <li>Complementarity rules apply, but A pairs with <span class="amber">U (Uracil)</span> instead of T</li>
+      <li>Only a <span class="green">segment of DNA</span> is transcribed (not all DNA)</li>
+      <li>Only <span class="green">ONE strand</span> of DNA is transcribed at a time</li>
+    </ul>
+
+    <h3>Why Not Both Strands?</h3>
+    <ul>
+      <li>Both strands → 2 different RNA sequences → 2 different proteins from same gene → chaos</li>
+      <li>Two RNAs produced simultaneously → complementary → form dsRNA → can't be translated (futile)</li>
+    </ul>
+
+    <h3>Transcription Unit — 3 Components</h3>
+    <ul>
+      <li><span class="cyan">Promoter</span> — at 5' end (upstream) of coding strand; binding site for RNA polymerase; defines template &amp; coding strands</li>
+      <li><span class="cyan">Structural Gene</span> — the actual gene being transcribed</li>
+      <li><span class="cyan">Terminator</span> — at 3' end (downstream) of coding strand; signals end of transcription</li>
+    </ul>
+
+    <h3>Template vs Coding Strand</h3>
+    <div class="seq-box">
+      <span class="label">EXAMPLE TRANSCRIPTION UNIT</span>
+      <span style="color:var(--accent4)">3'-ATGCATGCATGCATGCATGCATGC-5'</span>  ← <span style="color:var(--accent4)">Template strand</span> (polarity 3'→5')<br>
+      <span style="color:var(--accent3)">5'-TACGTACGTACGTACGTACGTACG-3'</span>  ← <span style="color:var(--accent3)">Coding strand</span> (polarity 5'→3')<br>
+      <span style="color:var(--accent5)">RNA produced:</span> <span style="color:var(--accent5)">5'-UACGUACGUACGUACGUACGUACG-3'</span>
+    </div>
+    <ul>
+      <li><span class="red">Template strand</span>: polarity 3'→5'; actually used by RNA polymerase</li>
+      <li><span class="green">Coding strand</span>: polarity 5'→3'; same sequence as RNA (T replaced by U); does NOT code for anything despite name</li>
+      <li>All reference points for transcription unit are made with <span class="green">coding strand</span></li>
+    </ul>
+
+    <h3>Transcription Unit &amp; Gene</h3>
+    <ul>
+      <li>Gene = functional unit of inheritance</li>
+      <li><span class="cyan">Cistron</span> = segment of DNA coding for a polypeptide</li>
+      <li><span class="green">Monocistronic</span> = one cistron → mostly in <span class="amber">eukaryotes</span></li>
+      <li><span class="green">Polycistronic</span> = multiple cistrons → mostly in <span class="amber">prokaryotes/bacteria</span></li>
+      <li><span class="cyan">Exons</span> = expressed sequences (appear in mature/processed RNA)</li>
+      <li><span class="red">Introns</span> = intervening sequences (do NOT appear in mature RNA); genes in eukaryotes are "split"</li>
+    </ul>
+
+    <h3>Transcription in Bacteria</h3>
+    <ul>
+      <li>Single <span class="cyan">DNA-dependent RNA Polymerase</span> transcribes ALL types of RNA</li>
+      <li>Steps: <span class="green">Initiation → Elongation → Termination</span></li>
+      <li>RNA polymerase binds to <span class="amber">promoter</span> → initiates with help of <span class="cyan">σ (sigma) factor</span></li>
+      <li>Terminates with help of <span class="red">ρ (rho) factor</span></li>
+      <li>Transcription &amp; translation can be <span class="green">coupled</span> in bacteria (same compartment; mRNA needs no processing)</li>
+    </ul>
+
+    <h3>Transcription in Eukaryotes — Extra Complexity</h3>
+    <ul>
+      <li><span class="orange">3 RNA Polymerases</span> in nucleus (+ organelle polymerase):
+        <ul>
+          <li><span class="cyan">RNA Pol I</span> → transcribes <span class="green">rRNA</span> (28S, 18S, 5.8S)</li>
+          <li><span class="cyan">RNA Pol II</span> → transcribes <span class="amber">hnRNA</span> (precursor of mRNA)</li>
+          <li><span class="cyan">RNA Pol III</span> → transcribes <span class="purple">tRNA, 5S rRNA, snRNAs</span></li>
+        </ul>
+      </li>
+      <li>Primary transcript (hnRNA) = <span class="red">non-functional</span>; contains exons + introns</li>
+      <li>Processing of hnRNA:
+        <ul>
+          <li><span class="amber">Splicing</span>: introns removed, exons joined in defined order</li>
+          <li><span class="cyan">Capping</span>: methyl guanosine triphosphate added to <span class="green">5' end</span></li>
+          <li><span class="cyan">Tailing (Polyadenylation)</span>: 200–300 adenylate residues added at <span class="green">3' end</span> (template-independent)</li>
+        </ul>
+      </li>
+      <li>Processed hnRNA → now called <span class="green">mRNA</span> → transported out of nucleus for translation</li>
+    </ul>
+  </section>
+
+
+  <!-- ═══ 10: GENETIC CODE ═══ -->
+  <section class="card code" id="code">
+    <h2><span class="icon">🔐</span> Genetic Code</h2>
+    <ul>
+      <li>Problem: 4 bases to code for 20 amino acids — no direct complementarity exists</li>
+      <li><span class="amber">George Gamow</span> (physicist) → proposed triplet code; 4³ = <span class="orange">64 codons</span></li>
+    </ul>
+
+    <h3>Salient Features of the Genetic Code</h3>
+    <ul>
+      <li><span class="cyan">Triplet codon</span>: each codon = 3 bases</li>
+      <li><span class="orange">61</span> codons code for amino acids; <span class="red">3 codons</span> are STOP codons (UAA, UAG, UGA)</li>
+      <li><span class="green">Degenerate</span>: some amino acids coded by MORE than one codon</li>
+      <li><span class="green">Non-overlapping &amp; Continuous</span>: read in mRNA contiguously, no punctuations</li>
+      <li><span class="cyan">Nearly Universal</span>: UUU = Phenylalanine in bacteria AND humans. Exceptions in mitochondrial codons &amp; some protozoans.</li>
+      <li><span class="amber">AUG</span> = dual function → codes for <span class="green">Methionine (Met)</span> AND acts as <span class="red">initiator codon</span></li>
+      <li>STOP/Terminator codons: <span class="red">UAA, UAG, UGA</span> (do not code for any amino acid)</li>
+    </ul>
+
+    <h3>Frameshift Mutations</h3>
+    <ul>
+      <li>Insertion/deletion of <span class="red">1 or 2 bases</span> → shifts reading frame from that point → <span class="red">frameshift mutation</span></li>
+      <li>Insertion/deletion of <span class="green">3 or multiple of 3 bases</span> → inserts/deletes 1 or more codons → reading frame <span class="green">remains intact</span></li>
+      <li>Example: Sickle cell anemia = <span class="red">single base pair change</span> in beta-globin gene → Glutamate → Valine</li>
+    </ul>
+
+    <h3>tRNA — The Adapter Molecule</h3>
+    <ul>
+      <li>Francis Crick postulated tRNA's existence before it was confirmed</li>
+      <li>tRNA (earlier called <span class="amber">sRNA = soluble RNA</span>)</li>
+      <li>Has an <span class="cyan">anticodon loop</span> → reads/pairs with mRNA codon (complementary bases)</li>
+      <li>Has an <span class="cyan">amino acid acceptor end</span> → binds its specific amino acid</li>
+      <li>Each tRNA is specific to one amino acid; secondary structure looks like <span class="amber">clover leaf</span>; 3D = inverted L</li>
+      <li>Special <span class="green">initiator tRNA</span> for the AUG start codon</li>
+      <li><span class="red">No tRNAs for stop codons</span></li>
+    </ul>
+  </section>
+
+
+  <!-- ═══ 11: TRANSLATION ═══ -->
+  <section class="card trans" id="tl">
+    <h2><span class="icon">⚙️</span> Translation</h2>
+    <ul>
+      <li>Process of <span class="cyan">polymerization of amino acids</span> to form a polypeptide</li>
+      <li>Amino acids joined by <span class="amber">Peptide bonds</span> (require energy)</li>
+    </ul>
+
+    <h3>Charging of tRNA (Aminoacylation)</h3>
+    <ul>
+      <li>Amino acid + tRNA + ATP → <span class="cyan">Charged tRNA</span> (aminoacyl-tRNA)</li>
+      <li>Charged = loaded with its specific amino acid, ready for translation</li>
+    </ul>
+
+    <h3>Ribosome — The Factory</h3>
+    <ul>
+      <li>Consists of structural RNAs + <span class="orange">~80 different proteins</span></li>
+      <li>Exists as two subunits: <span class="cyan">Large</span> + <span class="cyan">Small</span></li>
+      <li>Small subunit encounters mRNA → translation begins</li>
+      <li>Large subunit has <span class="green">two sites</span> for amino acids to bind (for peptide bond formation)</li>
+      <li>Ribosome acts as catalyst: <span class="amber">23S rRNA in bacteria</span> = ribozyme (RNA enzyme)</li>
+    </ul>
+
+    <h3>Translational Unit in mRNA</h3>
+    <ul>
+      <li>Sequence flanked by <span class="green">AUG (start)</span> and a <span class="red">stop codon</span></li>
+      <li><span class="cyan">UTR (Untranslated Regions)</span>: present at <span class="green">5' end</span> (before AUG) and <span class="green">3' end</span> (after stop codon) → needed for efficient translation</li>
+    </ul>
+
+    <h3>Steps of Translation</h3>
+    <ul>
+      <li><span class="green">Initiation</span>: Ribosome binds mRNA at AUG; recognized ONLY by initiator tRNA</li>
+      <li><span class="green">Elongation</span>: Charged tRNAs bind to each codon via anticodon; ribosome moves 5'→3'; peptide bond formed between amino acids</li>
+      <li><span class="red">Termination</span>: Ribosome reaches stop codon; <span class="amber">release factor</span> binds; polypeptide released</li>
+    </ul>
+  </section>
+
+
+  <!-- ═══ 12: REGULATION / LAC OPERON ═══ -->
+  <section class="card reg" id="reg">
+    <h2><span class="icon">🔧</span> Regulation of Gene Expression — Lac Operon</h2>
+
+    <h3>General Points</h3>
+    <ul>
+      <li>Gene expression can be regulated at: <span class="cyan">transcriptional</span>, <span class="cyan">processing</span>, <span class="cyan">transport</span>, and <span class="cyan">translational</span> levels</li>
+      <li>In prokaryotes, <span class="amber">transcriptional initiation</span> is the primary control point</li>
+      <li>Regulatory proteins: <span class="green">Activators</span> (positive) and <span class="red">Repressors</span> (negative)</li>
+      <li>Promoter region controlled by proteins binding to <span class="cyan">operator</span> sequences</li>
+      <li>Arrangement: Promoter + Operator + Structural genes = <span class="amber">Operon</span></li>
+      <li>Examples: lac, trp, ara, his, val operons</li>
+    </ul>
+
+    <h3>Lac Operon (discovered by Jacob &amp; Monod)</h3>
+    <ul>
+      <li><span class="amber">Lac = Lactose</span>; polycistronic structural gene regulated by common promoter &amp; regulatory genes</li>
+      <li>Genes in lac operon:
+        <ul>
+          <li><span class="cyan">i gene</span> → codes for <span class="red">Repressor</span> protein (i = inhibitor, NOT inducer)</li>
+          <li><span class="cyan">z gene</span> → codes for <span class="green">β-galactosidase</span> → hydrolyzes lactose → galactose + glucose</li>
+          <li><span class="cyan">y gene</span> → codes for <span class="green">Permease</span> → increases cell permeability to β-galactosides</li>
+          <li><span class="cyan">a gene</span> → codes for <span class="green">Transacetylase</span></li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>How Lac Operon Works</h3>
+    <ul>
+      <li><span class="red">Without lactose (inducer absent)</span>:
+        <ul>
+          <li>i gene continuously (constitutively) makes repressor</li>
+          <li>Repressor binds to <span class="amber">operator region</span> → blocks RNA polymerase → <span class="red">operon OFF</span></li>
+        </ul>
+      </li>
+      <li><span class="green">With lactose (inducer present)</span>:
+        <ul>
+          <li>Lactose (or allolactose) enters cell via permease (low-level basal expression always present)</li>
+          <li>Lactose binds to repressor → <span class="green">inactivates it</span></li>
+          <li>RNA polymerase accesses promoter → transcription proceeds → <span class="green">operon ON</span></li>
+        </ul>
+      </li>
+      <li>Lactose = <span class="amber">inducer</span> for the lac operon</li>
+      <li><span class="red">Glucose &amp; Galactose CANNOT act as inducers</span></li>
+      <li>When all lactose is consumed → repressor re-binds operator → operon shuts off</li>
+      <li>This is <span class="red">Negative Regulation</span> (repressor controls it)</li>
+      <li>Lac operon is ALSO under <span class="green">positive regulation</span> (beyond syllabus scope)</li>
+    </ul>
+  </section>
+
+
+  <!-- ═══ 13: HGP ═══ -->
+  <section class="card hgp" id="hgp">
+    <h2><span class="icon">🌐</span> Human Genome Project (HGP)</h2>
+
+    <h3>Background &amp; Timeline</h3>
+    <ul>
+      <li>Launched: <span class="orange">1990</span> | Completed: <span class="orange">2003</span> (13-year project)</li>
+      <li>Coordinated by: <span class="amber">U.S. Dept. of Energy</span> + <span class="amber">National Institute of Health (NIH)</span></li>
+      <li>Major partners: <span class="amber">Wellcome Trust (UK)</span>; contributions from Japan, France, Germany, China</li>
+      <li>Led to rapid development of <span class="cyan">Bioinformatics</span></li>
+    </ul>
+
+    <h3>Goals of HGP</h3>
+    <ul>
+      <li>Identify all <span class="orange">~20,000–25,000 genes</span> in human DNA</li>
+      <li>Determine sequences of <span class="orange">3 billion</span> base pairs</li>
+      <li>Store info in databases</li>
+      <li>Improve tools for data analysis</li>
+      <li>Transfer technologies to industries</li>
+      <li>Address <span class="cyan">ELSI</span> (Ethical, Legal, Social Issues)</li>
+    </ul>
+
+    <h3>Scale of the Project</h3>
+    <div class="stat-grid">
+      <div class="stat-chip"><span class="num">$3/bp</span><span class="desc">Estimated initial sequencing cost</span></div>
+      <div class="stat-chip"><span class="num">~$9 Billion</span><span class="desc">Total estimated cost</span></div>
+      <div class="stat-chip"><span class="num">3,300 books</span><span class="desc">Books needed to store data (1000 pg, 1000 letters/pg)</span></div>
+      <div class="stat-chip"><span class="num">May 2006</span><span class="desc">Chromosome 1 sequenced (last of 24 chromosomes)</span></div>
+    </div>
+
+    <h3>Methodologies</h3>
+    <ul>
+      <li><span class="cyan">EST approach</span>: identify genes expressed as RNA (Expressed Sequence Tags)</li>
+      <li><span class="cyan">Sequence Annotation</span>: sequence entire genome (coding + non-coding), then assign functions</li>
+      <li>DNA → fragmented → cloned in <span class="amber">BAC (bacterial artificial chromosomes)</span> or <span class="amber">YAC (yeast artificial chromosomes)</span></li>
+      <li>Sequenced using automated sequencers (Sanger's method) → overlapping fragments aligned by computers</li>
+    </ul>
+
+    <h3>Salient Features / Findings of Human Genome</h3>
+    <div class="stat-grid">
+      <div class="stat-chip"><span class="num">3164.7 Mbp</span><span class="desc">Total base pairs in human genome</span></div>
+      <div class="stat-chip"><span class="num">3,000 bases</span><span class="desc">Average gene size</span></div>
+      <div class="stat-chip"><span class="num">2.4 M bases</span><span class="desc">Largest human gene: Dystrophin</span></div>
+      <div class="stat-chip"><span class="num">~30,000</span><span class="desc">Estimated total genes (much less than 80,000–1,40,000 earlier predicted)</span></div>
+      <div class="stat-chip"><span class="num">99.9%</span><span class="desc">Nucleotide bases identical in all humans</span></div>
+      <div class="stat-chip"><span class="num">&gt;50%</span><span class="desc">Genes with unknown function</span></div>
+      <div class="stat-chip"><span class="num">&lt;2%</span><span class="desc">Genome codes for proteins</span></div>
+      <div class="stat-chip"><span class="num">Chr 1</span><span class="desc">Most genes: 2,968</span></div>
+      <div class="stat-chip"><span class="num">Chr Y</span><span class="desc">Fewest genes: 231</span></div>
+      <div class="stat-chip"><span class="num">1.4 M</span><span class="desc">SNP (Single Nucleotide Polymorphism) locations identified</span></div>
+    </div>
+    <ul style="margin-top:0.8rem;">
+      <li><span class="cyan">SNPs</span> (pronounced "snips") = single-base DNA differences; useful for disease mapping &amp; tracing human history</li>
+      <li>Repetitive sequences = large portion of human genome; no direct coding function but shed light on chromosome structure &amp; evolution</li>
+    </ul>
+  </section>
+
+
+  <!-- ═══ 14: DNA FINGERPRINTING ═══ -->
+  <section class="card dna-fp" id="fp">
+    <h2><span class="icon">🖐️</span> DNA Fingerprinting</h2>
+    <ul>
+      <li>Developed by: <span class="amber">Alec Jeffreys</span></li>
+      <li>99.9% of human DNA is SAME across individuals → differences lie in the remaining 0.1%</li>
+      <li>0.1% of 3 × 10⁹ bp = <span class="orange">3 × 10⁶ differences</span></li>
+    </ul>
+
+    <h3>Principle</h3>
+    <ul>
+      <li>Based on <span class="cyan">Repetitive DNA</span> (satellite DNA) sequences that vary between individuals</li>
+      <li>These sequences show high degree of <span class="green">Polymorphism</span></li>
+      <li>Repetitive DNA separated from bulk DNA by <span class="cyan">density gradient centrifugation</span> → appears as satellite bands</li>
+      <li>Classified as: <span class="amber">Micro-satellites</span> &amp; <span class="amber">Mini-satellites</span> based on base composition, length &amp; repeat number</li>
+      <li>Do NOT code for proteins</li>
+    </ul>
+
+    <h3>VNTR — Variable Number of Tandem Repeats</h3>
+    <ul>
+      <li>Class of satellite DNA: <span class="cyan">Mini-satellite</span></li>
+      <li>Small DNA sequence arranged in tandem (side by side) in many copies</li>
+      <li>Copy number varies from chromosome to chromosome and individual to individual</li>
+      <li>VNTR size range: <span class="orange">0.1 to 20 kb</span></li>
+      <li>High degree of polymorphism → unique banding pattern per individual</li>
+    </ul>
+
+    <h3>Steps of DNA Fingerprinting (Original Technique)</h3>
+    <ul>
+      <li>Isolation of DNA</li>
+      <li>Digestion of DNA by <span class="cyan">restriction endonucleases</span></li>
+      <li>Separation of DNA fragments by <span class="cyan">electrophoresis</span></li>
+      <li>Blotting: transfer separated fragments to <span class="amber">nitrocellulose or nylon membrane</span> (Southern blot)</li>
+      <li>Hybridization using <span class="cyan">radiolabelled VNTR probe</span></li>
+      <li>Detection by <span class="amber">Autoradiography</span></li>
+    </ul>
+
+    <h3>Key Features</h3>
+    <ul>
+      <li>DNA from ANY tissue of an individual (blood, hair follicle, skin, bone, saliva, sperm) gives <span class="green">same fingerprint</span></li>
+      <li>Fingerprint differs between individuals EXCEPT <span class="red">monozygotic (identical) twins</span></li>
+      <li>Polymorphisms are <span class="green">inheritable</span> from parents → basis of <span class="amber">paternity testing</span></li>
+      <li>Sensitivity increased by <span class="cyan">PCR (Polymerase Chain Reaction)</span> → DNA from a single cell is sufficient</li>
+    </ul>
+
+    <h3>Applications</h3>
+    <ul>
+      <li><span class="amber">Forensic science</span> (crime scene investigation)</li>
+      <li><span class="amber">Paternity testing</span></li>
+      <li><span class="amber">Population and genetic diversity</span> studies</li>
+      <li><span class="amber">Evolutionary biology</span></li>
+    </ul>
+
+    <h3>DNA Polymorphism — Why it Arises</h3>
+    <ul>
+      <li>Due to <span class="red">mutations</span></li>
+      <li>Germ cell mutations that don't impair reproduction → spread through population</li>
+      <li>If a mutation occurs at a locus in >1% of population → called <span class="cyan">DNA Polymorphism</span></li>
+      <li>Non-coding sequences accumulate mutations faster (no selection pressure) → high polymorphism</li>
+    </ul>
+  </section>
+
+
+  <!-- ═══ QUICK RECAP BOX ═══ -->
+  <section class="card warn">
+    <h2><span class="icon">🧠</span> <span class="red">Quick Recap — Must-Know Definitions</span></h2>
+    <ul>
+      <li><span class="cyan">Nuclein</span> — original name given to DNA by Friedrich Meischer (from "nucleus")</li>
+      <li><span class="cyan">Nucleoid</span> — DNA-containing region in prokaryotes (no proper nucleus; from Latin <em>nucleus</em> = kernel)</li>
+      <li><span class="cyan">Nucleosome</span> — basic repeating unit of chromatin; DNA wrapped around histone octamer (~200 bp)</li>
+      <li><span class="cyan">Chromatin</span> — threadlike stained bodies in nucleus (from Greek <em>chroma</em> = color, as they take up stain)</li>
+      <li><span class="cyan">Cistron</span> — segment of DNA coding for one polypeptide</li>
+      <li><span class="cyan">Operon</span> — prokaryotic system where multiple genes under one promoter are regulated together</li>
+      <li><span class="cyan">Ribozyme</span> — RNA that acts as an enzyme/catalyst (e.g., 23S rRNA in ribosome)</li>
+      <li><span class="cyan">Codon</span> — triplet of mRNA bases that codes for one amino acid</li>
+      <li><span class="cyan">Anticodon</span> — triplet on tRNA complementary to mRNA codon</li>
+      <li><span class="cyan">Polyploidy</span> — condition where cell has more than 2 sets of chromosomes due to failure of cell division after DNA replication</li>
+      <li><span class="cyan">Bioinformatics</span> — use of computational tools &amp; databases to analyze biological (especially genomic) data</li>
+      <li><span class="cyan">Satellite DNA</span> — repetitive DNA sequences that appear as satellite bands in density gradient centrifugation</li>
+      <li><span class="cyan">SNP</span> — Single Nucleotide Polymorphism ("snip") — variation at a single base pair position in the genome</li>
+      <li><span class="cyan">BAC/YAC</span> — Bacterial/Yeast Artificial Chromosomes used as vectors in HGP sequencing</li>
+    </ul>
+  </section>
+
+  <footer>
+    Revision notes compiled from NCERT Biology Class XII, Chapter 5 · Molecular Basis of Inheritance<br>
+    Reprint 2026-27 edition · All facts verified against source document
+  </footer>
+
+</div>
+</body>
+</html>

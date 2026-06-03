@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reproductive Health - NEET NCERT Revision Sheet</title>
+<style>
+  :root{
+    --ink:#16213e;
+    --muted:#596275;
+    --paper:#fffdf7;
+    --cream:#fff4dc;
+    --green:#2f7d32;
+    --green2:#e8f5e9;
+    --orange:#f57c00;
+    --orange2:#fff3e0;
+    --blue:#1565c0;
+    --blue2:#e3f2fd;
+    --red:#c62828;
+    --red2:#ffebee;
+    --purple:#6a1b9a;
+    --purple2:#f3e5f5;
+    --border:#d7cbb2;
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    margin:0;
+    background:#f3efe5;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color:var(--ink);
+    line-height:1.32;
+  }
+
+  .page{
+    width:1120px;
+    margin:18px auto;
+    background:var(--paper);
+    border:1px solid var(--border);
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+    overflow:hidden;
+  }
+
+  .hero{
+    background:linear-gradient(135deg,#1b5e20,#43a047 45%,#f9a825);
+    color:white;
+    padding:24px 30px 20px;
+    position:relative;
+  }
+
+  .hero h1{
+    margin:0;
+    font-size:34px;
+    letter-spacing:.5px;
+    font-weight:900;
+  }
+
+  .hero p{
+    margin:8px 0 0;
+    font-size:15px;
+    max-width:920px;
+    opacity:.96;
+  }
+
+  .badge-row{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:14px;
+  }
+
+  .badge{
+    background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.32);
+    border-radius:999px;
+    padding:6px 11px;
+    font-size:12px;
+    font-weight:700;
+  }
+
+  .content{
+    padding:18px;
+  }
+
+  .grid-2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+
+  .grid-3{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+  }
+
+  .card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 4px 14px rgba(0,0,0,.05);
+  }
+
+  .card h2{
+    margin:0;
+    padding:10px 13px;
+    color:white;
+    font-size:17px;
+    letter-spacing:.2px;
+  }
+
+  .green h2{ background:var(--green); }
+  .orange h2{ background:var(--orange); }
+  .blue h2{ background:var(--blue); }
+  .red h2{ background:var(--red); }
+  .purple h2{ background:var(--purple); }
+
+  .card-body{ padding:12px 13px; }
+
+  .line{
+    display:flex;
+    gap:9px;
+    margin:7px 0;
+    font-size:13.2px;
+  }
+
+  .dot{
+    min-width:8px;
+    width:8px;
+    height:8px;
+    margin-top:5px;
+    border-radius:50%;
+    background:var(--green);
+  }
+
+  .orange .dot{ background:var(--orange); }
+  .blue .dot{ background:var(--blue); }
+  .red .dot{ background:var(--red); }
+  .purple .dot{ background:var(--purple); }
+
+  .tag{
+    display:inline-block;
+    padding:2px 7px;
+    border-radius:999px;
+    font-weight:800;
+    font-size:11px;
+    margin-right:4px;
+    white-space:nowrap;
+  }
+
+  .t-green{ background:var(--green2); color:var(--green); }
+  .t-orange{ background:var(--orange2); color:var(--orange); }
+  .t-blue{ background:var(--blue2); color:var(--blue); }
+  .t-red{ background:var(--red2); color:var(--red); }
+  .t-purple{ background:var(--purple2); color:var(--purple); }
+
+  table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    font-size:12.6px;
+    overflow:hidden;
+    border-radius:12px;
+    border:1px solid var(--border);
+    background:white;
+  }
+
+  th{
+    padding:9px 8px;
+    background:#efe4c8;
+    color:#2f2a1d;
+    text-align:left;
+    font-size:12.8px;
+  }
+
+  td{
+    padding:8px;
+    border-top:1px solid #eee1c8;
+    vertical-align:top;
+  }
+
+  tr:nth-child(even) td{ background:#fffaf0; }
+
+  .section-title{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin:18px 0 10px;
+    font-size:22px;
+    font-weight:900;
+    color:#1b5e20;
+  }
+
+  .section-title span{
+    background:#1b5e20;
+    color:white;
+    border-radius:10px;
+    padding:3px 9px;
+    font-size:15px;
+  }
+
+  .stat-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+  }
+
+  .stat{
+    background:linear-gradient(180deg,#fff,#fff8e8);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:12px;
+    text-align:center;
+  }
+
+  .stat b{
+    display:block;
+    font-size:22px;
+    color:#e65100;
+  }
+
+  .stat small{
+    font-size:11.5px;
+    color:var(--muted);
+  }
+
+  .flow{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:8px;
+    margin-top:10px;
+  }
+
+  .flowbox{
+    border-radius:14px;
+    padding:10px;
+    min-height:112px;
+    border:1px solid var(--border);
+    background:#ffffff;
+    position:relative;
+  }
+
+  .flowbox h3{
+    margin:0 0 6px;
+    font-size:15px;
+  }
+
+  .flowbox p{
+    margin:0;
+    font-size:11.8px;
+  }
+
+  .danger{
+    background:var(--red2);
+    border-left:6px solid var(--red);
+    padding:9px 11px;
+    border-radius:10px;
+    margin:9px 0;
+    font-weight:700;
+  }
+
+  .memory{
+    background:#f1f8e9;
+    border-left:6px solid var(--green);
+    padding:9px 11px;
+    border-radius:10px;
+    margin:9px 0;
+    font-weight:700;
+  }
+
+  .compact li{ margin:4px 0; }
+
+  .footer-note{
+    margin:18px 0 0;
+    padding:12px;
+    border-radius:14px;
+    background:#eef7ff;
+    border:1px solid #bbdefb;
+    font-size:13px;
+  }
+
+  @media print{
+    body{ background:white; }
+    .page{
+      width:100%;
+      margin:0;
+      border:none;
+      border-radius:0;
+      box-shadow:none;
+    }
+    .content{ padding:10mm; }
+    .card, .stat, table{ break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="hero">
+    <h1>Reproductive Health — NCERT NEET Master Revision</h1>
+    <p>Line-based, trap-focused, statistics-added sheet from NCERT. Built for quick last-revision reading, not paragraph memorisation.</p>
+    <div class="badge-row">
+      <div class="badge">NCERT keywords</div>
+      <div class="badge">Statistics</div>
+      <div class="badge">IUD mechanisms</div>
+      <div class="badge">MTP legal facts</div>
+      <div class="badge">STI traps</div>
+      <div class="badge">ART decision tree</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="section-title"><span>01</span> Core Definition + RCH</div>
+    <div class="grid-2">
+      <div class="card green">
+        <h2>Reproductive Health: Meaning</h2>
+        <div class="card-body">
+          <div class="line"><div class="dot"></div><div><b>Reproductive health</b> means total well-being in all aspects of reproduction: <span class="tag t-green">physical</span><span class="tag t-green">emotional</span><span class="tag t-green">behavioural</span><span class="tag t-green">social</span></div></div>
+          <div class="line"><div class="dot"></div><div>It does not mean only “healthy reproductive organs”. NCERT gives a broader WHO-based idea.</div></div>
+          <div class="line"><div class="dot"></div><div>A reproductively healthy society has physically and functionally normal reproductive organs plus normal emotional and behavioural interactions in sex-related aspects.</div></div>
+          <div class="memory">Memory line: Reproductive health = organs + emotions + behaviour + society.</div>
+        </div>
+      </div>
+
+      <div class="card orange">
+        <h2>Programmes, Awareness, Medical Support</h2>
+        <div class="card-body">
+          <div class="line"><div class="dot"></div><div>India was among the first countries to initiate national action plans for reproductive health.</div></div>
+          <div class="line"><div class="dot"></div><div><b>Family planning</b> started in <b>1951</b>; improved programmes are now called <b>RCH — Reproductive and Child Health Care</b>.</div></div>
+          <div class="line"><div class="dot"></div><div>Major tasks: awareness + facilities + support for a reproductively healthy society.</div></div>
+          <div class="line"><div class="dot"></div><div>Awareness spread by government, NGOs, audio-visual media, print media, parents, relatives, teachers and friends.</div></div>
+          <div class="line"><div class="dot"></div><div>Sex education prevents myths and misconceptions; includes adolescence, reproductive organs, safe hygienic practices, STDs and AIDS.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title"><span>02</span> Must-Remember Statistics</div>
+    <div class="stat-grid">
+      <div class="stat"><b>1951</b><small>Family planning initiated in India</small></div>
+      <div class="stat"><b>2B → 6B → 7.2B</b><small>World population: 1900 → 2000 → 2011</small></div>
+      <div class="stat"><b>350M → 1.2B</b><small>India: independence → May 2011</small></div>
+      <div class="stat"><b>&lt;2%</b><small>2011 growth rate ≈ 20/1000/year</small></div>
+      <div class="stat"><b>18 / 21</b><small>Marriageable age: female / male</small></div>
+      <div class="stat"><b>10–17</b><small>Fertile period days for abstinence</small></div>
+      <div class="stat"><b>6 months</b><small>Lactational amenorrhea max effective period</small></div>
+      <div class="stat"><b>72 h</b><small>Emergency contraceptive window</small></div>
+    </div>
+
+    <div class="section-title"><span>03</span> Population Stabilisation + Birth Control</div>
+    <table>
+      <tr><th>Area</th><th>NCERT Line</th><th>NEET Trap</th></tr>
+      <tr><td><b>Reasons for population explosion</b></td><td>Better health facilities and living conditions caused explosive growth.</td><td>Probable reasons: decline in death rate, MMR, IMR + increase in reproductive-age population.</td></tr>
+      <tr><td><b>Small family motivation</b></td><td>Use of contraceptive methods; slogan: <b>Hum Do Hamare Do</b>.</td><td>Young urban working couples may adopt one-child norm.</td></tr>
+      <tr><td><b>Government measures</b></td><td>Raising marriageable age: female 18, male 21; incentives to couples with small families.</td><td>Do not mix male/female ages.</td></tr>
+      <tr><td><b>Ideal contraceptive</b></td><td>User-friendly, easily available, effective, reversible, least side effects.</td><td>Should not interfere with sexual drive, desire or act.</td></tr>
+      <tr><td><b>Categories</b></td><td>Natural/traditional, barrier, IUDs, oral contraceptives, injectables, implants, surgical methods.</td><td>Injectables and implants are separate listed categories.</td></tr>
+    </table>
+
+    <div class="section-title"><span>04</span> Contraception Methods — Categorised</div>
+    <div class="grid-3">
+      <div class="card green">
+        <h2>Natural / Traditional</h2>
+        <div class="card-body">
+          <div class="line"><div class="dot"></div><div><b>Principle:</b> avoid meeting of ovum and sperm.</div></div>
+          <div class="line"><div class="dot"></div><div><b>Periodic abstinence:</b> avoid coitus from day <b>10–17</b>.</div></div>
+          <div class="line"><div class="dot"></div><div><b>Withdrawal:</b> penis withdrawn before ejaculation to avoid insemination.</div></div>
+          <div class="line"><div class="dot"></div><div><b>Lactational amenorrhea:</b> no ovulation/cycle during intense lactation after parturition.</div></div>
+          <div class="danger">Trap: lactational method works only up to maximum 6 months and only with full breast-feeding.</div>
+        </div>
+      </div>
+
+      <div class="card blue">
+        <h2>Barrier Methods</h2>
+        <div class="card-body">
+          <div class="line"><div class="dot"></div><div>Prevent physical meeting of ovum and sperms.</div></div>
+          <div class="line"><div class="dot"></div><div><b>Condoms:</b> thin rubber/latex sheath for penis or vagina/cervix.</div></div>
+          <div class="line"><div class="dot"></div><div><b>Nirodh:</b> popular male condom brand.</div></div>
+          <div class="line"><div class="dot"></div><div>Condoms also protect from STIs and AIDS.</div></div>
+          <div class="line"><div class="dot"></div><div>Diaphragm, cervical cap, vault: female barriers covering cervix; reusable.</div></div>
+          <div class="line"><div class="dot"></div><div>Spermicidal creams, jellies, foams increase efficiency.</div></div>
+        </div>
+      </div>
+
+      <div class="card orange">
+        <h2>IUDs — High Yield</h2>
+        <div class="card-body">
+          <div class="line"><div class="dot"></div><div>Inserted by doctor/expert nurse into uterus through vagina.</div></div>
+          <div class="line"><div class="dot"></div><div><b>Non-medicated:</b> Lippes loop.</div></div>
+          <div class="line"><div class="dot"></div><div><b>Copper:</b> CuT, Cu7, Multiload 375.</div></div>
+          <div class="line"><div class="dot"></div><div><b>Hormonal:</b> Progestasert, LNG-20.</div></div>
+          <div class="danger">Most forgotten NCERT line: IUDs increase phagocytosis of sperms within uterus.</div>
+        </div>
+      </div>
+    </div>
+
+    <table style="margin-top:12px;">
+      <tr><th>IUD Type</th><th>Examples</th><th>Main Function</th><th>Exam Trap</th></tr>
+      <tr><td><b>Non-medicated</b></td><td>Lippes loop</td><td>Increases phagocytosis of sperms inside uterus.</td><td>No copper/hormone release.</td></tr>
+      <tr><td><b>Copper-releasing</b></td><td>CuT, Cu7, Multiload 375</td><td>Cu ions suppress sperm motility and fertilising capacity.</td><td>Also increases phagocytosis.</td></tr>
+      <tr><td><b>Hormone-releasing</b></td><td>Progestasert, LNG-20</td><td>Makes uterus unsuitable for implantation + cervix hostile to sperms.</td><td>Anti-implantation + hostile cervix = hormonal IUD.</td></tr>
+      <tr><td><b>General use</b></td><td>All IUDs</td><td>Ideal for delay/spacing of children.</td><td>One of the most widely accepted contraceptive methods in India.</td></tr>
+    </table>
+
+    <div class="section-title"><span>05</span> Pills, Implants, Emergency, Sterilisation</div>
+    <table>
+      <tr><th>Method</th><th>NCERT Line</th><th>Exact Trap</th></tr>
+      <tr><td><b>Oral pills</b></td><td>Small doses of progestogens or progestogen–estrogen combinations.</td><td>Not massive hormone dose.</td></tr>
+      <tr><td><b>Pill schedule</b></td><td>Daily for <b>21 days</b>, preferably within first <b>5 days</b> of menstrual cycle; then <b>7-day gap</b>.</td><td>Menstruation occurs during the gap.</td></tr>
+      <tr><td><b>Pill mechanism</b></td><td>Inhibits ovulation and implantation; alters cervical mucus to prevent/retard sperm entry.</td><td>Remember all 3 actions together.</td></tr>
+      <tr><td><b>Saheli</b></td><td>Non-steroidal, once-a-week pill, very few side effects, high contraceptive value.</td><td>Developed at CDRI, Lucknow.</td></tr>
+      <tr><td><b>Injectables / implants</b></td><td>Progestogens alone or with estrogen used as injections or skin implants.</td><td>Action similar to pills but effective period is longer.</td></tr>
+      <tr><td><b>Emergency contraceptives</b></td><td>Progestogens, progestogen-estrogen combinations or IUDs within <b>72 hours</b> of coitus.</td><td>Used after rape or casual unprotected intercourse.</td></tr>
+      <tr><td><b>Vasectomy</b></td><td>Small part of vas deferens removed/tied through incision on scrotum.</td><td>Male sterilisation.</td></tr>
+      <tr><td><b>Tubectomy</b></td><td>Small part of fallopian tube removed/tied through abdomen or vagina.</td><td>Female sterilisation.</td></tr>
+      <tr><td><b>Surgical mechanism</b></td><td>Blocks gamete transport.</td><td><b>Does not prevent gamete formation.</b></td></tr>
+      <tr><td><b>Reversibility</b></td><td>Highly effective but reversibility is very poor.</td><td>Terminal method.</td></tr>
+    </table>
+
+    <div class="section-title"><span>06</span> MTP — Medical Termination of Pregnancy</div>
+    <div class="grid-2">
+      <div class="card red">
+        <h2>Definition + Reasons</h2>
+        <div class="card-body">
+          <div class="line"><div class="dot"></div><div><b>MTP / induced abortion:</b> intentional or voluntary termination of pregnancy before full term.</div></div>
+          <div class="line"><div class="dot"></div><div>Global number: <b>45–50 million MTPs/year</b>, about <b>1/5th</b> of conceived pregnancies.</div></div>
+          <div class="line"><div class="dot"></div><div>India legalised MTP in <b>1971</b> with strict conditions.</div></div>
+          <div class="line"><div class="dot"></div><div>Why MTP? Unwanted pregnancy due to casual unprotected intercourse, contraceptive failure or rape.</div></div>
+          <div class="line"><div class="dot"></div><div>Also essential if pregnancy is harmful/fatal to mother, foetus or both.</div></div>
+        </div>
+      </div>
+      <div class="card purple">
+        <h2>Safety + Legal Traps</h2>
+        <div class="card-body">
+          <div class="line"><div class="dot"></div><div>Relatively safe in first trimester: up to <b>12 weeks</b>.</div></div>
+          <div class="line"><div class="dot"></div><div>Second trimester abortions are more risky.</div></div>
+          <div class="line"><div class="dot"></div><div>2017 amendment: within 12 weeks → opinion of one registered medical practitioner.</div></div>
+          <div class="line"><div class="dot"></div><div>More than 12 but fewer than 24 weeks → opinion of two registered medical practitioners.</div></div>
+          <div class="danger">Misuse of amniocentesis for sex determination followed by MTP of female foetus is illegal.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title"><span>07</span> STIs / STDs / VD / RTI</div>
+    <table>
+      <tr><th>Subtopic</th><th>NCERT Line</th><th>Trap</th></tr>
+      <tr><td><b>Definition</b></td><td>Diseases/infections transmitted through sexual intercourse.</td><td>Also called STI, VD or RTI.</td></tr>
+      <tr><td><b>Examples</b></td><td>Gonorrhoea, syphilis, genital herpes, chlamydiasis, genital warts, trichomoniasis, hepatitis-B, HIV/AIDS.</td><td>HIV is most dangerous.</td></tr>
+      <tr><td><b>Other transmission</b></td><td>Hepatitis-B and HIV can spread by shared needles, surgical instruments, transfusion of blood and mother to foetus.</td><td>Not only sexual transmission.</td></tr>
+      <tr><td><b>Curability</b></td><td>Except hepatitis-B, genital herpes and HIV, others are completely curable if detected early and treated properly.</td><td>“All STDs curable” is false.</td></tr>
+      <tr><td><b>Symptoms</b></td><td>Itching, fluid discharge, slight pain, swellings in genital region.</td><td>Early symptoms are minor.</td></tr>
+      <tr><td><b>Female trap</b></td><td>Infected females may remain asymptomatic and undetected for long.</td><td>Very important statement.</td></tr>
+      <tr><td><b>Complications</b></td><td>PID, abortions, still births, ectopic pregnancies, infertility, cancer of reproductive tract.</td><td>Match-the-column favourite.</td></tr>
+      <tr><td><b>Age group</b></td><td>Incidence reported very high among <b>15–24 years</b>.</td><td>Exact number.</td></tr>
+      <tr><td><b>Prevention</b></td><td>Avoid unknown/multiple partners, use condoms, consult qualified doctor early and complete treatment.</td><td>Do not stop treatment midway.</td></tr>
+    </table>
+
+    <div class="section-title"><span>08</span> Infertility + ART Decision Tree</div>
+    <div class="grid-2">
+      <div class="card green">
+        <h2>Infertility Basics</h2>
+        <div class="card-body">
+          <div class="line"><div class="dot"></div><div>Infertility: inability to produce children despite unprotected sexual cohabitation.</div></div>
+          <div class="line"><div class="dot"></div><div>Summary line: inability to conceive/produce children even after <b>2 years</b> of unprotected sexual cohabitation.</div></div>
+          <div class="line"><div class="dot"></div><div>Causes: physical, congenital, diseases, drugs, immunological or psychological.</div></div>
+          <div class="line"><div class="dot"></div><div>In India, females are often blamed, but NCERT says problem more often lies in the male partner.</div></div>
+          <div class="line"><div class="dot"></div><div>If diagnosis/correction is not possible, couples may use ART.</div></div>
+        </div>
+      </div>
+      <div class="card orange">
+        <h2>ART Master Rule</h2>
+        <div class="card-body">
+          <div class="memory">Ask: what is transferred — gamete, zygote, embryo, sperm, or semen?</div>
+          <div class="line"><div class="dot"></div><div><b>GIFT</b> = gamete/ovum transfer.</div></div>
+          <div class="line"><div class="dot"></div><div><b>ZIFT/IUT</b> = zygote/embryo transfer.</div></div>
+          <div class="line"><div class="dot"></div><div><b>ICSI</b> = sperm injection into ovum in lab.</div></div>
+          <div class="line"><div class="dot"></div><div><b>AI/IUI</b> = semen introduction.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow">
+      <div class="flowbox" style="background:#e3f2fd"><h3>IVF</h3><p>In vitro fertilisation. Fertilisation outside body in simulated conditions. Forms zygote/embryo in lab.</p></div>
+      <div class="flowbox" style="background:#f1f8e9"><h3>ZIFT</h3><p>Zygote/early embryo up to 8 blastomeres transferred into fallopian tube.</p></div>
+      <div class="flowbox" style="background:#fff3e0"><h3>IUT</h3><p>Embryo with more than 8 blastomeres transferred into uterus.</p></div>
+      <div class="flowbox" style="background:#f3e5f5"><h3>GIFT</h3><p>Ovum from donor transferred into fallopian tube of female who cannot produce ovum.</p></div>
+      <div class="flowbox" style="background:#ffebee"><h3>ICSI</h3><p>Sperm directly injected into ovum to form embryo in laboratory.</p></div>
+      <div class="flowbox" style="background:#eef7ff"><h3>AI / IUI</h3><p>Semen from husband/donor introduced into vagina or uterus. Used in low sperm count or inability to inseminate.</p></div>
+    </div>
+
+    <table style="margin-top:12px;">
+      <tr><th>Technique</th><th>Full Form</th><th>Transferred / Done</th><th>Site</th><th>Question Keyword</th></tr>
+      <tr><td><b>IVF</b></td><td>In vitro fertilisation</td><td>Fertilisation outside body</td><td>Lab</td><td>Test tube baby programme when followed by ET</td></tr>
+      <tr><td><b>ZIFT</b></td><td>Zygote intra fallopian transfer</td><td>Zygote/embryo up to 8 blastomeres</td><td>Fallopian tube</td><td>Early embryo transfer</td></tr>
+      <tr><td><b>IUT</b></td><td>Intra uterine transfer</td><td>Embryo with more than 8 blastomeres</td><td>Uterus</td><td>Embryo transfer into uterus</td></tr>
+      <tr><td><b>GIFT</b></td><td>Gamete intra fallopian transfer</td><td>Ovum / gamete</td><td>Fallopian tube</td><td>Female cannot produce ovum but can provide suitable environment</td></tr>
+      <tr><td><b>ICSI</b></td><td>Intra cytoplasmic sperm injection</td><td>Sperm injected into ovum</td><td>Lab</td><td>Male factor / form embryo in lab</td></tr>
+      <tr><td><b>AI</b></td><td>Artificial insemination</td><td>Semen introduced</td><td>Vagina or uterus</td><td>Male cannot inseminate / very low sperm count</td></tr>
+      <tr><td><b>IUI</b></td><td>Intra uterine insemination</td><td>Semen introduced</td><td>Uterus</td><td>Uterine version of AI</td></tr>
+    </table>
+
+    <div class="danger">Your mock-test correction: “embryo transfer” should trigger ZIFT/IUT. GIFT is gamete transfer, and ICSI is sperm injection, not transfer.</div>
+
+    <div class="section-title"><span>09</span> Summary-Extracted Lines That Can Become NEET Statements</div>
+    <table>
+      <tr><th>Summary Line</th><th>How NEET Can Trap It</th></tr>
+      <tr><td>Reproductive health means total well-being in physical, emotional, behavioural and social aspects.</td><td>They may give only physical health — incomplete.</td></tr>
+      <tr><td>Counselling and creating awareness is the primary step toward reproductive health.</td><td>Awareness is not optional; it is primary.</td></tr>
+      <tr><td>RCH includes care for menstrual irregularities, pregnancy, delivery, MTP, STIs, birth control, infertility, post-natal child and maternal management.</td><td>Broad scope question.</td></tr>
+      <tr><td>Contraceptives are not regular requirements for reproductive health; they are used to avoid/delay/space pregnancy.</td><td>Statement-based trap.</td></tr>
+      <tr><td>MTP is legalised in India and used for unwanted pregnancy or harmful pregnancy continuation.</td><td>Legal but conditional.</td></tr>
+      <tr><td>PID, still birth and infertility are complications of STIs.</td><td>Complications direct question.</td></tr>
+      <tr><td>Infertility = inability to conceive or produce children even after 2 years of unprotected sexual cohabitation.</td><td>Exact definition trap.</td></tr>
+      <tr><td>IVF followed by embryo transfer is commonly known as test tube baby programme.</td><td>Do not call GIFT/AI automatically test tube baby.</td></tr>
+    </table>
+
+    <div class="section-title"><span>10</span> Final NEET Trap Bank</div>
+    <div class="grid-2">
+      <div class="card red">
+        <h2>False Statement Killers</h2>
+        <div class="card-body">
+          <ul class="compact">
+            <li>Surgical methods prevent gamete formation — <b>false</b>; they block gamete transport.</li>
+            <li>All STIs are completely curable — <b>false</b>; hepatitis-B, genital herpes, HIV are exceptions.</li>
+            <li>ET embryos are always transferred into uterus — <b>false</b>; early embryos can go to fallopian tube by ZIFT.</li>
+            <li>GIFT transfers embryo — <b>false</b>; it transfers gamete/ovum.</li>
+            <li>ICSI is embryo transfer — <b>false</b>; it is sperm injection into ovum.</li>
+            <li>Lactational amenorrhea works beyond 6 months reliably — <b>false</b>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card blue">
+        <h2>Numbers to Lock</h2>
+        <div class="card-body">
+          <ul class="compact">
+            <li>Family planning: <b>1951</b></li>
+            <li>World population: <b>2B in 1900; 6B in 2000; 7.2B in 2011</b></li>
+            <li>India: <b>350M at independence; 1.2B in May 2011</b></li>
+            <li>Growth rate: <b>&lt;2%, 20/1000/year</b></li>
+            <li>Marriage age: female <b>18</b>, male <b>21</b></li>
+            <li>Fertile period: day <b>10–17</b></li>
+            <li>Lactational amenorrhea: max <b>6 months</b></li>
+            <li>MTP: <b>45–50 million/year</b>, <b>1/5th</b> pregnancies</li>
+            <li>Safe MTP: up to <b>12 weeks</b></li>
+            <li>Emergency contraception: within <b>72 hours</b></li>
+            <li>STI high-risk age: <b>15–24 years</b></li>
+            <li>Infertility summary definition: after <b>2 years</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note"><b>Revision order:</b> read statistics → IUD table → pills/emergency → MTP → STI exceptions → ART decision table. This order covers most statement-based NEET traps from this chapter.</div>
+
+  </div>
+</div>
+</body>
+</html>

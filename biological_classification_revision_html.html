@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Biological Classification — NCERT Revision Sheet</title>
+<style>
+  :root{
+    --bg:#f8fafc;
+    --ink:#111827;
+    --muted:#4b5563;
+    --blue:#1d4ed8;
+    --green:#047857;
+    --red:#b91c1c;
+    --orange:#c2410c;
+    --purple:#6d28d9;
+    --line:#d1d5db;
+    --soft:#eef2ff;
+    --soft2:#ecfdf5;
+    --soft3:#fff7ed;
+    --soft4:#fef2f2;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:Arial, Helvetica, sans-serif;
+    line-height:1.28;
+    font-size:13px;
+  }
+  .page{
+    max-width:1100px;
+    margin:18px auto;
+    background:white;
+    padding:22px;
+    border:1px solid var(--line);
+    box-shadow:0 2px 12px rgba(0,0,0,.08);
+  }
+  h1{
+    margin:0 0 4px;
+    text-align:center;
+    font-size:28px;
+    color:#0f172a;
+    letter-spacing:.3px;
+  }
+  .subtitle{
+    text-align:center;
+    color:var(--muted);
+    margin-bottom:16px;
+    font-weight:600;
+  }
+  h2{
+    font-size:20px;
+    margin:20px 0 8px;
+    padding:7px 10px;
+    border-left:7px solid var(--blue);
+    background:#eff6ff;
+    color:#1e3a8a;
+  }
+  h3{
+    font-size:16px;
+    margin:13px 0 6px;
+    color:#0f172a;
+  }
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .card{
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:10px;
+    background:#fff;
+  }
+  .blue{background:var(--soft);border-color:#c7d2fe;}
+  .green{background:var(--soft2);border-color:#a7f3d0;}
+  .orange{background:var(--soft3);border-color:#fed7aa;}
+  .red{background:var(--soft4);border-color:#fecaca;}
+  .purple{background:#f5f3ff;border-color:#ddd6fe;}
+  .tag{
+    display:inline-block;
+    padding:2px 7px;
+    border-radius:999px;
+    font-size:11px;
+    font-weight:700;
+    margin:1px 3px 3px 0;
+    border:1px solid #cbd5e1;
+    background:#f8fafc;
+  }
+  .tag.red{color:#991b1b;background:#fee2e2;border-color:#fecaca;}
+  .tag.green{color:#065f46;background:#d1fae5;border-color:#a7f3d0;}
+  .tag.blue{color:#1e40af;background:#dbeafe;border-color:#bfdbfe;}
+  .tag.orange{color:#9a3412;background:#ffedd5;border-color:#fed7aa;}
+  ul{margin:5px 0 0 18px;padding:0;}
+  li{margin:2px 0;}
+  table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:12.5px;}
+  th,td{border:1px solid var(--line);padding:6px;vertical-align:top;}
+  th{background:#e0f2fe;color:#0c4a6e;text-align:left;}
+  .warn{font-weight:700;color:var(--red);}
+  .must{font-weight:700;color:#166534;}
+  .note{font-weight:700;color:#7c2d12;}
+  .flow{
+    display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0;
+  }
+  .box{
+    border:1px solid #cbd5e1;
+    padding:6px 9px;
+    border-radius:7px;
+    background:#f8fafc;
+    font-weight:700;
+  }
+  .arrow{font-weight:900;color:#334155;}
+  .mini-title{font-weight:800;color:#0f172a;margin-bottom:4px;}
+  .print-note{font-size:11px;color:#64748b;text-align:center;margin-top:14px;}
+  @media print{
+    body{background:white;font-size:11px;}
+    .page{margin:0;max-width:none;box-shadow:none;border:0;padding:10mm;}
+    h1{font-size:22px;} h2{font-size:16px;margin-top:10px;} h3{font-size:13px;}
+    .grid,.grid3{gap:6px;}
+    .card{padding:6px;break-inside:avoid;}
+    table{font-size:10px;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Biological Classification</h1>
+  <div class="subtitle">NCERT-Based Segregated Revision Sheet | Mind-Map + Tables + NEET Traps</div>
+
+  <h2>1. Classification Systems — Why Five Kingdom Was Needed</h2>
+  <div class="grid">
+    <div class="card blue">
+      <div class="mini-title">Earlier Classification</div>
+      <ul>
+        <li><b>Aristotle:</b> simple morphology → plants as herbs/shrubs/trees; animals with red blood/without red blood.</li>
+        <li><b>Linnaeus:</b> two kingdoms → Plantae and Animalia.</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <div class="mini-title">Defects of Two Kingdom System</div>
+      <ul>
+        <li>Did not separate <b>prokaryotes and eukaryotes</b>.</li>
+        <li>Did not separate <b>unicellular and multicellular</b> organisms.</li>
+        <li>Did not separate <b>photosynthetic algae and non-photosynthetic fungi</b>.</li>
+        <li>Organisms with only one common character, <b>cell wall</b>, were wrongly grouped together.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card green">
+    <b>Whittaker Five Kingdom Classification (1969):</b>
+    <span class="tag blue">Monera</span><span class="tag blue">Protista</span><span class="tag blue">Fungi</span><span class="tag blue">Plantae</span><span class="tag blue">Animalia</span><br>
+    <b>Criteria:</b> cell structure, body organisation, mode of nutrition, reproduction, phylogenetic relationship.
+  </div>
+
+  <h2>2. Five Kingdom Quick Comparison</h2>
+  <table>
+    <tr><th>Kingdom</th><th>Cell Type</th><th>Cell Wall</th><th>Body Organisation</th><th>Nutrition</th><th>High-Yield Identity</th></tr>
+    <tr><td><b>Monera</b></td><td>Prokaryotic</td><td>Non-cellulosic; polysaccharide + amino acid</td><td>Cellular</td><td>Autotrophic or heterotrophic</td><td>Only prokaryotic kingdom</td></tr>
+    <tr><td><b>Protista</b></td><td>Eukaryotic</td><td>Present in some</td><td>Cellular</td><td>Autotrophic or heterotrophic</td><td>Single-celled eukaryotes</td></tr>
+    <tr><td><b>Fungi</b></td><td>Eukaryotic</td><td>Chitin</td><td>Multicellular/loose tissue; yeast exception</td><td>Heterotrophic, mostly saprophytic</td><td>Absorptive nutrition + mycelium</td></tr>
+    <tr><td><b>Plantae</b></td><td>Eukaryotic</td><td>Cellulose</td><td>Tissue/organ</td><td>Photosynthetic; few partially heterotrophic</td><td>Chlorophyll-containing eukaryotes</td></tr>
+    <tr><td><b>Animalia</b></td><td>Eukaryotic</td><td>Absent</td><td>Tissue/organ/organ system</td><td>Holozoic</td><td>No cell wall + internal digestion</td></tr>
+  </table>
+
+  <h2>3. Kingdom Monera</h2>
+  <div class="grid">
+    <div class="card blue">
+      <h3>General Features</h3>
+      <ul>
+        <li>Bacteria are the <b>sole members</b> of Monera.</li>
+        <li><b>Most abundant</b> microorganisms.</li>
+        <li>Occur almost everywhere: soil, hot springs, deserts, snow, deep oceans, inside/on organisms.</li>
+        <li>Show <b>most extensive metabolic diversity</b>.</li>
+      </ul>
+    </div>
+    <div class="card orange">
+      <h3>Shapes of Bacteria</h3>
+      <ul>
+        <li><b>Coccus/cocci:</b> spherical</li>
+        <li><b>Bacillus/bacilli:</b> rod-shaped</li>
+        <li><b>Vibrio:</b> comma-shaped</li>
+        <li><b>Spirillum/spirilla:</b> spiral</li>
+      </ul>
+    </div>
+  </div>
+  <table>
+    <tr><th>Group</th><th>Habitat / Feature</th><th>Important NCERT Points</th><th>Trap</th></tr>
+    <tr><td><b>Archaebacteria</b></td><td>Extreme habitats</td><td>Halophiles → salty areas; thermoacidophiles → hot springs; methanogens → marshy areas and rumen of cattle/buffalo.</td><td>Different cell wall helps survival in extreme conditions.</td></tr>
+    <tr><td><b>Eubacteria</b></td><td>True bacteria</td><td>Rigid cell wall; motile forms have flagellum.</td><td>Do not assume every eubacterium is motile.</td></tr>
+    <tr><td><b>Cyanobacteria</b></td><td>Freshwater/marine/terrestrial; unicellular, colonial, or filamentous</td><td>Have chlorophyll a; photosynthetic autotrophs; gelatinous sheath; often form blooms; some fix N<sub>2</sub> in heterocysts e.g., Nostoc, Anabaena.</td><td><b>Some</b> fix nitrogen, not all.</td></tr>
+    <tr><td><b>Chemosynthetic bacteria</b></td><td>Oxidise inorganic substances</td><td>Use energy released from nitrates, nitrites, ammonia etc. for ATP; recycle N, P, Fe, S.</td><td>They are autotrophic but not photosynthetic.</td></tr>
+    <tr><td><b>Heterotrophic bacteria</b></td><td>Most abundant in nature</td><td>Major decomposers; useful in curd, antibiotics, nitrogen fixation; some cause cholera, typhoid, tetanus, citrus canker.</td><td>Majority are decomposers, but some are pathogens.</td></tr>
+    <tr><td><b>Mycoplasma</b></td><td>Smallest living cells</td><td>Completely lack cell wall; can survive without oxygen; many are pathogenic in plants/animals.</td><td>Exception to bacterial cell wall rule.</td></tr>
+  </table>
+  <div class="card green"><b>Reproduction:</b> mainly by fission; spores under unfavourable conditions; primitive sexual reproduction by DNA transfer from one bacterium to another.</div>
+
+  <h2>4. Kingdom Protista</h2>
+  <div class="card blue">
+    <b>Common Protist Features:</b> all single-celled eukaryotes; boundaries not well defined; primarily aquatic; link with plants, animals and fungi; well-defined nucleus and membrane-bound organelles; some have flagella/cilia; reproduce asexually and sexually by cell fusion and zygote formation.
+  </div>
+  <table>
+    <tr><th>Group</th><th>Structure / Habitat</th><th>Nutrition / Reproduction</th><th>Examples / NEET Points</th></tr>
+    <tr><td><b>Chrysophytes</b></td><td>Diatoms and golden algae/desmids; freshwater and marine; planktonic</td><td>Mostly photosynthetic</td><td>Diatom wall has two overlapping silica shells like soap box; indestructible; diatomaceous earth used in polishing and filtration; chief producers in oceans.</td></tr>
+    <tr><td><b>Dinoflagellates</b></td><td>Mostly marine; yellow/green/brown/blue/red due to pigments; stiff cellulose plates</td><td>Mostly photosynthetic</td><td>Two flagella: one longitudinal, one transverse; Gonyaulax → red tide; toxins may kill fishes.</td></tr>
+    <tr><td><b>Euglenoids</b></td><td>Majority freshwater in stagnant water; pellicle instead of cell wall</td><td>Photosynthetic in sunlight; heterotrophic without sunlight</td><td>Two flagella: one short, one long; pigments identical to higher plants; example Euglena.</td></tr>
+    <tr><td><b>Slime moulds</b></td><td>Saprophytic protists; move on decaying twigs/leaves</td><td>Engulf organic material</td><td>Plasmodium under suitable conditions; fruiting bodies under unfavourable conditions; spores have true walls, resistant for many years, dispersed by air.</td></tr>
+    <tr><td><b>Protozoans</b></td><td>Animal-like protists</td><td>All heterotrophs; predators or parasites</td><td>Believed to be primitive relatives of animals.</td></tr>
+  </table>
+
+  <h3>Protozoan Subgroups</h3>
+  <div class="grid3">
+    <div class="card"><b>Amoeboid</b><br>Freshwater/sea/moist soil; pseudopodia; marine forms may have silica shells; Entamoeba is parasitic.</div>
+    <div class="card"><b>Flagellated</b><br>Free-living or parasitic; have flagella; Trypanosoma causes sleeping sickness.</div>
+    <div class="card"><b>Ciliated</b><br>Aquatic, actively moving; thousands of cilia; gullet present; Paramoecium.</div>
+    <div class="card"><b>Sporozoans</b><br>Infectious spore-like stage; Plasmodium causes malaria.</div>
+  </div>
+
+  <h2>5. Kingdom Fungi — Maximum Focus</h2>
+  <div class="grid">
+    <div class="card green">
+      <h3>Core Identity</h3>
+      <ul>
+        <li>Unique kingdom of <b>heterotrophic</b> organisms.</li>
+        <li>Cosmopolitan: air, water, soil, plants, animals.</li>
+        <li>Prefer warm and humid places.</li>
+        <li>Cell wall: <b>chitin + polysaccharides</b>.</li>
+        <li>Except yeast, fungi are filamentous.</li>
+      </ul>
+    </div>
+    <div class="card blue">
+      <h3>Body Plan</h3>
+      <ul>
+        <li><b>Hyphae:</b> long, slender thread-like structures.</li>
+        <li><b>Mycelium:</b> network of hyphae.</li>
+        <li><b>Coenocytic hyphae:</b> continuous tube, multinucleate cytoplasm, no septa.</li>
+        <li><b>Septate hyphae:</b> hyphae with cross walls/septa.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card orange"><b>Saprophytes</b><br>Absorb soluble organic matter from dead substrates. Most fungi are saprophytic.</div>
+    <div class="card red"><b>Parasites</b><br>Depend on living plants/animals; Puccinia causes wheat rust.</div>
+    <div class="card purple"><b>Symbionts</b><br>Lichens = fungi + algae; mycorrhiza = fungi + roots of higher plants.</div>
+  </div>
+
+  <h3>Fungal Reproduction — Clean Flow</h3>
+  <div class="grid">
+    <div class="card blue">
+      <b>Vegetative:</b> fragmentation, fission, budding.
+    </div>
+    <div class="card orange">
+      <b>Asexual spores:</b> conidia, sporangiospores, zoospores.
+    </div>
+    <div class="card green">
+      <b>Sexual spores:</b> oospores, ascospores, basidiospores.
+    </div>
+    <div class="card red">
+      <b>Sexual cycle:</b> plasmogamy → karyogamy → meiosis.
+    </div>
+  </div>
+  <div class="flow"><div class="box">Plasmogamy</div><div class="arrow">→</div><div class="box">Dikaryon / n+n in Ascomycetes & Basidiomycetes</div><div class="arrow">→</div><div class="box">Karyogamy</div><div class="arrow">→</div><div class="box">Meiosis</div><div class="arrow">→</div><div class="box">Haploid spores</div></div>
+
+  <div class="card red">
+    <b>Your Spore Trick — Corrected for NCERT Use:</b><br>
+    <span class="must">A or Z spores are endogenous:</span> <b>Ascospores</b> inside asci; <b>Zoospores</b> inside sporangium.<br>
+    <span class="must">Also remember:</span> <b>Aplanospores</b> and <b>Sporangiospores</b> are also endogenous in sporangium.<br>
+    <span class="note">Non-A/Z common fungal spores:</span> <b>Conidia</b> and <b>Basidiospores</b> are exogenous.
+  </div>
+
+  <h3>Classes of Fungi — NEET Table</h3>
+  <table>
+    <tr><th>Class</th><th>Common Name / Habitat</th><th>Mycelium</th><th>Asexual Reproduction</th><th>Sexual Reproduction</th><th>Examples</th></tr>
+    <tr><td><b>Phycomycetes</b></td><td>Aquatic habitats, decaying wood in moist places, obligate parasites on plants</td><td>Aseptate and coenocytic</td><td>Zoospores motile or aplanospores non-motile; produced endogenously in sporangium</td><td>Zygospore by fusion of gametes; isogamous / anisogamous / oogamous</td><td>Mucor, Rhizopus, Albugo</td></tr>
+    <tr><td><b>Ascomycetes</b></td><td>Sac fungi; saprophytic, decomposers, parasitic, coprophilous</td><td>Branched and septate</td><td>Conidia produced exogenously on conidiophores</td><td>Ascospores produced endogenously in asci; asci arranged in ascocarps</td><td>Penicillium, Aspergillus, Claviceps, Neurospora, yeast</td></tr>
+    <tr><td><b>Basidiomycetes</b></td><td>Mushrooms, bracket fungi, puffballs; soil/logs/tree stumps; rusts and smuts as parasites</td><td>Branched and septate</td><td>Generally absent; vegetative fragmentation common</td><td>No sex organs; plasmogamy by somatic cells; basidiospores exogenously on basidium; basidia in basidiocarps</td><td>Agaricus, Ustilago, Puccinia</td></tr>
+    <tr><td><b>Deuteromycetes</b></td><td>Imperfect fungi; only asexual/vegetative phases known</td><td>Septate and branched</td><td>Only conidia</td><td>Sexual stage unknown; when discovered, shifted to Ascomycetes/Basidiomycetes</td><td>Alternaria, Colletotrichum, Trichoderma</td></tr>
+  </table>
+
+  <h2>6. Kingdom Plantae</h2>
+  <div class="card green">
+    <ul>
+      <li>Includes all eukaryotic chlorophyll-containing organisms commonly called plants.</li>
+      <li>Cell wall mainly made of cellulose; prominent chloroplasts.</li>
+      <li>Includes algae, bryophytes, pteridophytes, gymnosperms and angiosperms.</li>
+      <li>Life cycle has two phases: diploid sporophyte and haploid gametophyte.</li>
+      <li><b>Alternation of generations:</b> sporophytic and gametophytic phases alternate.</li>
+      <li>Few are partially heterotrophic: insectivorous plants like bladderwort and Venus flytrap; parasite Cuscuta.</li>
+    </ul>
+  </div>
+  <div class="card red"><b>Trap:</b> “All plants are fully autotrophic” is wrong because some are partially heterotrophic or parasitic.</div>
+
+  <h2>7. Kingdom Animalia</h2>
+  <div class="card blue">
+    <ul>
+      <li>Heterotrophic, eukaryotic, multicellular organisms.</li>
+      <li>Cells lack cell wall.</li>
+      <li>Depend directly or indirectly on plants for food.</li>
+      <li>Digest food in internal cavity.</li>
+      <li>Store food as glycogen or fat.</li>
+      <li>Mode of nutrition: holozoic by ingestion.</li>
+      <li>Definite growth pattern; adults have definite shape and size.</li>
+      <li>Higher forms show sensory and neuromotor mechanisms.</li>
+      <li>Most are capable of locomotion.</li>
+      <li>Sexual reproduction by copulation followed by embryological development.</li>
+    </ul>
+  </div>
+
+  <h2>8. Viruses, Viroids, Prions and Lichens</h2>
+  <div class="grid">
+    <div class="card red">
+      <h3>Viruses</h3>
+      <ul>
+        <li>Not placed in Whittaker five kingdoms.</li>
+        <li>Non-cellular; not considered truly living due to lack of cell structure.</li>
+        <li>Inert crystalline structure outside host cell.</li>
+        <li>Obligate parasites; take over host machinery and replicate.</li>
+        <li>Virus means venom/poisonous fluid.</li>
+        <li>Protein coat = capsid; subunits = capsomeres.</li>
+        <li>Capsomeres arranged in helical or polyhedral forms.</li>
+      </ul>
+    </div>
+    <div class="card orange">
+      <h3>Discovery Timeline</h3>
+      <ul>
+        <li><b>Ivanowsky:</b> recognised tobacco mosaic disease agent smaller than bacteria.</li>
+        <li><b>Beijerinck:</b> named virus; called fluid Contagium vivum fluidum.</li>
+        <li><b>Stanley:</b> crystallised viruses; crystals largely protein.</li>
+      </ul>
+    </div>
+  </div>
+  <table>
+    <tr><th>Virus Type</th><th>Genetic Material</th><th>NCERT Line to Remember</th></tr>
+    <tr><td><b>General virus</b></td><td>Either DNA or RNA</td><td>No virus contains both DNA and RNA.</td></tr>
+    <tr><td><b>Plant viruses</b></td><td>Generally single-stranded RNA</td><td>Plant symptoms: mosaic formation, leaf rolling/curling, yellowing and vein clearing, dwarfing, stunted growth.</td></tr>
+    <tr><td><b>Animal viruses</b></td><td>Single or double-stranded RNA or double-stranded DNA</td><td>Diseases: mumps, smallpox, herpes, influenza, AIDS.</td></tr>
+    <tr><td><b>Bacteriophages</b></td><td>Usually double-stranded DNA</td><td>Viruses infecting bacteria.</td></tr>
+  </table>
+
+  <table>
+    <tr><th>Acellular / Symbiotic Entity</th><th>Composition</th><th>Important Point</th><th>Example / Disease</th></tr>
+    <tr><td><b>Viroid</b></td><td>Free RNA, low molecular weight; no protein coat</td><td>Smaller than viruses</td><td>Potato spindle tuber disease; T.O. Diener</td></tr>
+    <tr><td><b>Prion</b></td><td>Abnormally folded protein</td><td>Infectious neurological diseases</td><td>BSE/mad cow disease; CJD in humans</td></tr>
+    <tr><td><b>Lichen</b></td><td>Algae + fungi</td><td>Phycobiont = algal/autotrophic; mycobiont = fungal/heterotrophic</td><td>Pollution indicators; do not grow in polluted areas</td></tr>
+  </table>
+
+  <h2>9. Final NEET Trap Bank — “All / Most / Majority / Some”</h2>
+  <div class="grid">
+    <div class="card green">
+      <h3>Correct Strong Statements</h3>
+      <ul>
+        <li><b>All</b> single-celled eukaryotes are placed under Protista.</li>
+        <li><b>All</b> protozoans are heterotrophs.</li>
+        <li><b>No</b> virus contains both DNA and RNA.</li>
+        <li>Bacteriophages are <b>usually</b> dsDNA viruses.</li>
+        <li>Heterotrophic bacteria are <b>most abundant</b> in nature.</li>
+        <li><b>Most</b> fungi are saprophytic.</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <h3>Common Wrong Conversions</h3>
+      <ul>
+        <li>All bacteria have cell wall ❌ Mycoplasma lacks cell wall.</li>
+        <li>All fungi are multicellular ❌ Yeast is unicellular.</li>
+        <li>All cyanobacteria fix nitrogen ❌ Only some do, using heterocysts.</li>
+        <li>All protists are photosynthetic ❌ Protozoans are heterotrophic.</li>
+        <li>All plants are fully autotrophic ❌ Cuscuta and insectivorous plants.</li>
+        <li>Lichens grow in polluted areas ❌ They do not; they are pollution indicators.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>10. One-Glance Memory Chains</h2>
+  <div class="grid3">
+    <div class="card blue"><b>Monera chain:</b><br>Prokaryote → no nuclear membrane → metabolic diversity → fission → DNA transfer.</div>
+    <div class="card green"><b>Protista chain:</b><br>Unicellular eukaryote → aquatic → nucleus → cilia/flagella → zygote formation.</div>
+    <div class="card orange"><b>Fungi chain:</b><br>Hyphae → mycelium → chitin wall → saprophyte → spores → dikaryon.</div>
+    <div class="card purple"><b>Virus chain:</b><br>Acellular → DNA/RNA only one → capsid → obligate parasite → inert outside host.</div>
+    <div class="card red"><b>Lichen chain:</b><br>Algae food + fungi shelter/water/minerals → pollution indicator.</div>
+  </div>
+
+  <div class="print-note">Source: NCERT Class 11 Biology, Chapter 2 Biological Classification. Designed for NEET last-revision use.</div>
+</div>
+</body>
+</html>

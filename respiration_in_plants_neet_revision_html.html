@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Respiration in Plants — NEET Ultimate Revision Sheet</title>
+<style>
+  :root{
+    --bg:#f7faf7; --ink:#18221c; --muted:#536057; --green:#1f7a4d; --lime:#e9f7df; --blue:#eaf3ff; --red:#fff1f1; --yellow:#fff8dd; --purple:#f4edff; --line:#cfd9cf;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.35}
+  .page{max-width:1280px;margin:0 auto;padding:22px}
+  h1{font-size:34px;margin:0 0 6px;color:#0b4f2f;letter-spacing:.2px}
+  h2{font-size:22px;margin:24px 0 10px;color:#0b4f2f;border-left:7px solid var(--green);padding-left:10px}
+  h3{font-size:17px;margin:16px 0 8px;color:#173d2a}
+  .subtitle{color:var(--muted);font-size:14px;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .note{background:var(--yellow);border:1px solid #e6d58b;border-radius:12px;padding:10px;margin:10px 0}
+  .danger{background:var(--red);border:1px solid #edb7b7;border-radius:12px;padding:10px;margin:10px 0}
+  .tag{display:inline-block;background:var(--lime);color:#075632;border:1px solid #b9ddb9;border-radius:999px;padding:3px 9px;font-weight:700;font-size:12px;margin:2px}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;margin:8px 0 14px;font-size:13px}
+  th{background:#dff1df;color:#0c4429;text-align:left;font-size:13px}
+  th,td{border:1px solid var(--line);padding:8px;vertical-align:top}
+  .tight td,.tight th{padding:6px;font-size:12.5px}
+  .flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .box{padding:7px 10px;border:1px solid #b9cdb9;background:white;border-radius:10px;font-weight:700}
+  .arrow{font-weight:900;color:var(--green)}
+  .small{font-size:12px;color:var(--muted)}
+  .mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+  .printbar{position:sticky;top:0;z-index:2;background:#f7faf7cc;backdrop-filter:blur(6px);padding:8px 0 12px;border-bottom:1px solid #dbe5db}
+  button{border:0;background:#11683f;color:#fff;padding:9px 13px;border-radius:10px;font-weight:700;cursor:pointer}
+  @media print{.printbar{display:none}.page{max-width:none;padding:10mm}body{background:white}.card{box-shadow:none}h2{break-after:avoid}table{break-inside:auto}.no-break{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="printbar"><button onclick="window.print()">Print / Save as PDF</button> <span class="small">A4-friendly NEET revision sheet from provided NCERT chapter PDF.</span></div>
+  <h1>Respiration in Plants — NEET Ultimate Revision Sheet</h1>
+  <div class="subtitle">Source-based summary: glycolysis, fermentation, aerobic respiration, Krebs cycle, ETS, ATP balance, amphibolic pathway, RQ, and error-prone traps.</div>
+
+  <section class="card no-break">
+    <h2>1. Core NCERT Frame</h2>
+    <div class="grid">
+      <div>
+        <p><b>Cellular respiration</b>: breaking of C–C bonds of complex compounds through oxidation inside cells, releasing energy in slow enzyme-controlled steps.</p>
+        <p><b>Respiratory substrates</b>: compounds oxidised during respiration. Usually carbohydrates; proteins, fats, and organic acids may be used in some plants under certain conditions.</p>
+        <p><b>ATP</b>: energy currency. Energy from oxidation is not used directly; it is trapped as ATP and used wherever required.</p>
+      </div>
+      <div>
+        <p><b>Sites:</b> glycolysis → cytoplasm; pyruvate oxidation + Krebs cycle → mitochondrial matrix; ETS + oxidative phosphorylation → inner mitochondrial membrane.</p>
+        <p><b>Plants breathe but lack specialised respiratory organs.</b> Gas exchange occurs by stomata and lenticels; each part mostly manages its own gas exchange.</p>
+      </div>
+    </div>
+  </section>
+
+  <h2>2. Full Working Pathway: One Glucose</h2>
+  <div class="card">
+    <div class="flow">
+      <span class="box">Sucrose / starch</span><span class="arrow">→</span><span class="box">Glucose + fructose</span><span class="arrow">→</span><span class="box">Glycolysis</span><span class="arrow">→</span><span class="box">2 Pyruvate</span><span class="arrow">→</span><span class="box">2 Acetyl-CoA</span><span class="arrow">→</span><span class="box">Krebs cycle</span><span class="arrow">→</span><span class="box">ETS</span><span class="arrow">→</span><span class="box">ATP + H₂O</span>
+    </div>
+    <div class="note"><b>NCERT logic:</b> glucose is not oxidised in one explosive step. It is oxidised in small steps so that useful energy can be coupled to ATP synthesis instead of being lost as heat.</div>
+  </div>
+
+  <h2>3. Glycolysis / EMP Pathway</h2>
+  <table class="tight">
+    <tr><th>Step</th><th>Conversion</th><th>Enzyme / control point</th><th>ATP / NADH / H₂O change</th><th>NEET note</th></tr>
+    <tr><td>Pre-entry</td><td>Sucrose → glucose + fructose</td><td>Invertase</td><td>None directly</td><td>Plant glucose may come from sucrose, photosynthesis product, or storage carbohydrates.</td></tr>
+    <tr><td>1</td><td>Glucose → glucose-6-phosphate</td><td>Hexokinase</td><td>ATP used → ADP</td><td>First ATP investment.</td></tr>
+    <tr><td>2</td><td>Glucose-6-phosphate → fructose-6-phosphate</td><td>Isomerase</td><td>No ATP/NADH</td><td>Fructose also enters after phosphorylation.</td></tr>
+    <tr><td>3</td><td>Fructose-6-phosphate → fructose-1,6-bisphosphate</td><td>Phosphofructokinase-type step</td><td>ATP used → ADP</td><td>Second ATP investment.</td></tr>
+    <tr><td>4</td><td>Fructose-1,6-bisphosphate → DHAP + PGAL</td><td>Aldolase-type cleavage</td><td>No ATP/NADH</td><td>One 6C splits into two 3C triose phosphates.</td></tr>
+    <tr><td>5</td><td>DHAP ⇌ PGAL</td><td>Triose phosphate isomerase</td><td>No ATP/NADH</td><td>From here, reactions occur twice per glucose.</td></tr>
+    <tr><td>6</td><td>2 PGAL → 2 BPGA</td><td>Dehydrogenase</td><td>2 NAD⁺ → 2 NADH + 2H⁺</td><td>Only NADH-forming step in glycolysis.</td></tr>
+    <tr><td>7</td><td>2 BPGA → 2 PGA</td><td>Phosphoglycerate kinase-type step</td><td>2 ATP formed</td><td>Substrate-level phosphorylation.</td></tr>
+    <tr><td>8</td><td>2 PGA → 2 × 2-phosphoglycerate</td><td>Mutase-type step</td><td>No ATP/NADH</td><td>Intermediate rearrangement.</td></tr>
+    <tr><td>9</td><td>2 × 2-phosphoglycerate → 2 PEP</td><td>Enolase-type step</td><td>2 H₂O removed</td><td>Water is released before final ATP formation.</td></tr>
+    <tr><td>10</td><td>2 PEP → 2 pyruvic acid</td><td>Pyruvate kinase-type step</td><td>2 ATP formed</td><td>Second substrate-level phosphorylation.</td></tr>
+  </table>
+  <div class="grid3">
+    <div class="card"><b>Gross ATP formed</b><br>4 ATP</div>
+    <div class="card"><b>ATP used</b><br>2 ATP</div>
+    <div class="card"><b>Net glycolysis gain</b><br>2 ATP + 2 NADH + 2 pyruvate</div>
+  </div>
+
+  <h2>4. Pyruvate Fate: 3 Major Routes</h2>
+  <table>
+    <tr><th>Condition</th><th>Route</th><th>Products</th><th>Enzymes</th><th>NADH role</th></tr>
+    <tr><td>Anaerobic yeast</td><td>Alcoholic fermentation</td><td>Ethanol + CO₂</td><td>Pyruvic acid decarboxylase; alcohol dehydrogenase</td><td>NADH + H⁺ is reoxidised to NAD⁺.</td></tr>
+    <tr><td>Anaerobic bacteria / oxygen-deficient muscles</td><td>Lactic acid fermentation</td><td>Lactic acid</td><td>Lactate dehydrogenase</td><td>NADH + H⁺ reduces pyruvate and becomes NAD⁺.</td></tr>
+    <tr><td>O₂ available in eukaryotes</td><td>Aerobic respiration</td><td>CO₂ + H₂O + many ATP</td><td>Pyruvate dehydrogenase, Krebs enzymes, ETS complexes</td><td>NADH/FADH₂ donate electrons to ETS.</td></tr>
+  </table>
+
+  <h2>5. Link Reaction: Pyruvate → Acetyl-CoA</h2>
+  <div class="card">
+    <p class="mono">Pyruvic acid + CoA + NAD⁺ —(pyruvate dehydrogenase, Mg²⁺)→ Acetyl-CoA + CO₂ + NADH + H⁺</p>
+    <p>For one glucose: 2 pyruvate produce <b>2 acetyl-CoA + 2 CO₂ + 2 NADH</b>.</p>
+    <div class="danger"><b>Trap:</b> This is not Krebs cycle itself. It is oxidative decarboxylation before acetyl-CoA enters Krebs cycle.</div>
+  </div>
+
+  <h2>6. Krebs / TCA / Citric Acid Cycle</h2>
+  <table class="tight">
+    <tr><th>Step</th><th>Conversion</th><th>Enzyme / event</th><th>Energy molecule formed</th><th>Carbon note</th></tr>
+    <tr><td>Start</td><td>Acetyl-CoA + OAA + H₂O → citric acid</td><td>Citrate synthase; CoA released</td><td>None</td><td>2C + 4C → 6C</td></tr>
+    <tr><td>Isomerisation</td><td>Citrate → isocitrate</td><td>Isomerase-type reaction</td><td>None</td><td>6C remains</td></tr>
+    <tr><td>Decarboxylation 1</td><td>Isocitrate → α-ketoglutaric acid</td><td>Oxidative decarboxylation</td><td>NADH + H⁺</td><td>6C → 5C + CO₂</td></tr>
+    <tr><td>Decarboxylation 2</td><td>α-ketoglutaric acid → succinyl-CoA</td><td>Oxidative decarboxylation</td><td>NADH + H⁺</td><td>5C → 4C + CO₂</td></tr>
+    <tr><td>Substrate-level phosphorylation</td><td>Succinyl-CoA → succinic acid</td><td>Succinyl-CoA synthetase-type event</td><td>GTP; then GTP → GDP + ATP from ADP</td><td>Direct ATP equivalent step.</td></tr>
+    <tr><td>Oxidation</td><td>Succinic acid → fumaric acid</td><td>Succinate dehydrogenase / complex II link</td><td>FADH₂</td><td>Only FADH₂ step.</td></tr>
+    <tr><td>Hydration</td><td>Fumaric acid → malic acid</td><td>Hydration</td><td>None</td><td>Water added.</td></tr>
+    <tr><td>Oxidation</td><td>Malic acid → OAA</td><td>Malate dehydrogenase-type event</td><td>NADH + H⁺</td><td>OAA regenerated.</td></tr>
+  </table>
+  <div class="note"><b>Per acetyl-CoA:</b> 3 NADH + 1 FADH₂ + 1 GTP/ATP + 2 CO₂. <b>Per glucose in Krebs only:</b> 6 NADH + 2 FADH₂ + 2 GTP/ATP + 4 CO₂.</div>
+
+  <h2>7. “Only NADH / GDP-GTP / ATP formed” Series</h2>
+  <table>
+    <tr><th>Molecule/event to track</th><th>Glycolysis</th><th>Link reaction</th><th>Krebs cycle</th><th>Total before ETS per glucose</th></tr>
+    <tr><td><b>NADH</b></td><td>2 NADH at PGAL → BPGA</td><td>2 NADH at pyruvate → acetyl-CoA</td><td>6 NADH: isocitrate → α-KG, α-KG → succinyl-CoA, malate → OAA ×2 turns</td><td><b>10 NADH</b></td></tr>
+    <tr><td><b>FADH₂</b></td><td>0</td><td>0</td><td>2 FADH₂ at succinic acid → fumaric acid ×2 turns</td><td><b>2 FADH₂</b></td></tr>
+    <tr><td><b>GTP/GDP</b></td><td>0</td><td>0</td><td>2 GTP at succinyl-CoA → succinic acid; GTP converts to GDP while ATP forms</td><td><b>2 GTP = 2 ATP equivalent</b></td></tr>
+    <tr><td><b>Direct ATP</b></td><td>4 made − 2 used = net 2 ATP</td><td>0</td><td>2 ATP equivalent via GTP</td><td><b>4 substrate-level ATP equivalents</b></td></tr>
+    <tr><td><b>CO₂</b></td><td>0</td><td>2 CO₂</td><td>4 CO₂</td><td><b>6 CO₂</b></td></tr>
+  </table>
+
+  <h2>8. ETS and Oxidative Phosphorylation</h2>
+  <table>
+    <tr><th>Component</th><th>NCERT role</th><th>Electron flow</th></tr>
+    <tr><td>Complex I: NADH dehydrogenase</td><td>Oxidises NADH produced in mitochondrial matrix.</td><td>NADH → Complex I → ubiquinone</td></tr>
+    <tr><td>Complex II</td><td>Receives reducing equivalents via FADH₂ generated during succinate oxidation.</td><td>FADH₂ → Complex II → ubiquinone</td></tr>
+    <tr><td>Ubiquinone / ubiquinol</td><td>Mobile carrier in inner membrane.</td><td>Complex I/II → Q → Complex III</td></tr>
+    <tr><td>Complex III: cytochrome bc₁</td><td>Transfers electrons to cytochrome c.</td><td>QH₂ → Complex III → cyt c</td></tr>
+    <tr><td>Cytochrome c</td><td>Small mobile protein on outer surface of inner membrane.</td><td>Complex III → Complex IV</td></tr>
+    <tr><td>Complex IV: cytochrome c oxidase</td><td>Contains cytochromes a and a₃ and two copper centres.</td><td>Electrons finally reduce O₂ to H₂O</td></tr>
+    <tr><td>Complex V: ATP synthase</td><td>Uses proton gradient to form ATP from ADP + Pi.</td><td>4H⁺ through F₀ per ATP formed</td></tr>
+  </table>
+  <div class="grid3">
+    <div class="card"><b>1 NADH oxidation</b><br>3 ATP</div>
+    <div class="card"><b>1 FADH₂ oxidation</b><br>2 ATP</div>
+    <div class="card"><b>O₂ role</b><br>Final hydrogen/electron acceptor; forms H₂O</div>
+  </div>
+
+  <h2>9. ATP Balance Sheet</h2>
+  <table>
+    <tr><th>Source</th><th>Count per glucose</th><th>ATP equivalent by NCERT convention</th></tr>
+    <tr><td>Glycolysis direct substrate-level ATP</td><td>Net 2 ATP</td><td>2</td></tr>
+    <tr><td>Glycolytic NADH</td><td>2 NADH</td><td>6 ATP, assuming transfer into mitochondria and oxidative phosphorylation</td></tr>
+    <tr><td>Link reaction NADH</td><td>2 NADH</td><td>6 ATP</td></tr>
+    <tr><td>Krebs NADH</td><td>6 NADH</td><td>18 ATP</td></tr>
+    <tr><td>Krebs FADH₂</td><td>2 FADH₂</td><td>4 ATP</td></tr>
+    <tr><td>Krebs GTP/ATP</td><td>2 GTP/ATP</td><td>2 ATP</td></tr>
+    <tr><th>Total theoretical aerobic yield</th><th></th><th>38 ATP</th></tr>
+  </table>
+  <div class="danger"><b>Balance sheet assumptions:</b> orderly sequential pathway; glycolytic NADH transferred into mitochondria; no intermediates withdrawn; only glucose respired. NCERT says these assumptions are not truly valid in living systems.</div>
+
+  <h2>10. If Any Component Is “Changed” / Blocked: Quick Consequences</h2>
+  <table class="tight">
+    <tr><th>Changed / blocked item</th><th>Immediate effect</th><th>Final consequence</th><th>Trap wording</th></tr>
+    <tr><td>No O₂</td><td>ETS cannot pass electrons to terminal acceptor.</td><td>NADH/FADH₂ cannot be efficiently oxidised; aerobic respiration stops; fermentation may regenerate NAD⁺.</td><td>O₂ is used at terminal stage but is vital for whole aerobic process.</td></tr>
+    <tr><td>NAD⁺ unavailable</td><td>PGAL → BPGA, pyruvate oxidation, and Krebs dehydrogenase steps fail.</td><td>Glycolysis/Krebs slow or stop because NADH cannot keep forming.</td><td>NAD⁺ is the oxidised acceptor; NADH is reduced form.</td></tr>
+    <tr><td>NADH cannot be oxidised</td><td>Electron supply/acceptor recycling fails.</td><td>NAD⁺ shortage develops; dehydrogenase reactions stop.</td><td>Fermentation solves this by reoxidising NADH to NAD⁺.</td></tr>
+    <tr><td>FAD unavailable</td><td>Succinate → fumarate step affected.</td><td>Less FADH₂; less ATP via ETS.</td><td>FADH₂ gives 2 ATP, not 3.</td></tr>
+    <tr><td>ADP / Pi shortage</td><td>ATP synthase lacks substrate.</td><td>Oxidative phosphorylation decreases; ATP formation drops.</td><td>ATP synthase makes ATP from ADP + Pi.</td></tr>
+    <tr><td>ATP synthase / F₀ channel blocked</td><td>H⁺ cannot flow back through F₀.</td><td>ATP synthesis stops despite electron transport energy.</td><td>F₁ has catalytic ATP site; F₀ forms proton channel.</td></tr>
+    <tr><td>OAA withdrawn and not replenished</td><td>Acetyl-CoA cannot condense efficiently.</td><td>Krebs cycle slows/stops.</td><td>Continued acetyl-CoA oxidation requires OAA replenishment.</td></tr>
+    <tr><td>GTP formation blocked</td><td>Succinyl-CoA → succinic acid ATP-equivalent step lost.</td><td>Loss of substrate-level ATP in Krebs.</td><td>GTP converts to GDP while ATP is synthesised from ADP.</td></tr>
+    <tr><td>Pyruvate dehydrogenase inhibited</td><td>Pyruvate cannot become acetyl-CoA.</td><td>Krebs cycle receives less acetyl-CoA; aerobic oxidation of glucose falls.</td><td>PDH needs CoA, NAD⁺, Mg²⁺.</td></tr>
+  </table>
+
+  <h2>11. Fermentation vs Aerobic Respiration</h2>
+  <table>
+    <tr><th>Point</th><th>Fermentation</th><th>Aerobic respiration</th></tr>
+    <tr><td>Breakdown</td><td>Partial breakdown of glucose</td><td>Complete degradation to CO₂ and H₂O</td></tr>
+    <tr><td>ATP</td><td>Net 2 ATP per glucose</td><td>Theoretical 38 ATP per glucose</td></tr>
+    <tr><td>NADH oxidation</td><td>Slow; by conversion of pyruvate to alcohol/lactate</td><td>Vigorous through ETS</td></tr>
+    <tr><td>Products</td><td>Lactic acid or ethanol + CO₂</td><td>CO₂ + H₂O</td></tr>
+    <tr><td>Hazard</td><td>Acid/alcohol accumulation; yeast die at about 13% alcohol</td><td>Efficient energy extraction</td></tr>
+  </table>
+
+  <h2>12. Amphibolic Pathway</h2>
+  <table>
+    <tr><th>Substrate</th><th>Before entering respiration</th><th>Entry point</th><th>Reverse/anabolic importance</th></tr>
+    <tr><td>Carbohydrates</td><td>Converted into glucose</td><td>Glycolysis start</td><td>Respiratory intermediates may be withdrawn for synthesis.</td></tr>
+    <tr><td>Fats</td><td>Broken into glycerol + fatty acids</td><td>Glycerol → PGAL; fatty acids → acetyl-CoA</td><td>Acetyl-CoA can be withdrawn for fatty acid synthesis.</td></tr>
+    <tr><td>Proteins</td><td>Proteases form amino acids; deamination occurs</td><td>Krebs intermediates, pyruvate, or acetyl-CoA</td><td>Respiratory intermediates link protein breakdown and synthesis.</td></tr>
+  </table>
+  <div class="note"><b>Conclusion:</b> respiration is not purely catabolic. It participates in both breakdown and synthesis; therefore, respiratory pathway is amphibolic.</div>
+
+  <h2>13. Respiratory Quotient / RQ</h2>
+  <table>
+    <tr><th>Substrate</th><th>RQ value</th><th>Reason</th></tr>
+    <tr><td>Carbohydrate, complete oxidation</td><td>1.0</td><td>CO₂ evolved = O₂ consumed; glucose equation gives 6/6.</td></tr>
+    <tr><td>Fats, e.g., tripalmitin</td><td>Less than 1; about 0.7</td><td>More O₂ needed relative to CO₂ evolved.</td></tr>
+    <tr><td>Proteins</td><td>About 0.9</td><td>NCERT approximate value.</td></tr>
+    <tr><td>Living organisms</td><td>Variable</td><td>Pure proteins or fats are never used alone as respiratory substrates.</td></tr>
+  </table>
+  <p class="mono">RQ = volume of CO₂ evolved / volume of O₂ consumed</p>
+
+  <h2>14. Most Likely NEET Error-Prone Areas</h2>
+  <table class="tight">
+    <tr><th>#</th><th>Error-prone area</th><th>Correct NCERT line to remember</th></tr>
+    <tr><td>1</td><td>Thinking plants have special respiratory organs.</td><td>Plants lack specialised organs; stomata and lenticels allow gaseous exchange.</td></tr>
+    <tr><td>2</td><td>Confusing breathing with cellular respiration.</td><td>Respiration is intracellular oxidation of food to release and trap energy as ATP.</td></tr>
+    <tr><td>3</td><td>Putting glycolysis inside mitochondria.</td><td>Glycolysis occurs in cytoplasm and is present in all living organisms.</td></tr>
+    <tr><td>4</td><td>Forgetting EMP full form / scientists.</td><td>Glycolysis scheme: Gustav Embden, Otto Meyerhof, J. Parnas.</td></tr>
+    <tr><td>5</td><td>Counting ATP formed but not subtracting ATP used.</td><td>Glycolysis uses 2 ATP and forms 4 ATP; net gain = 2 ATP.</td></tr>
+    <tr><td>6</td><td>Missing that one glucose gives two PGAL.</td><td>After splitting, later glycolytic steps occur twice.</td></tr>
+    <tr><td>7</td><td>Confusing PGAL oxidation step.</td><td>PGAL → BPGA forms NADH + H⁺ from NAD⁺.</td></tr>
+    <tr><td>8</td><td>Thinking fermentation gives more ATP after glycolysis.</td><td>Fermentation net gain remains 2 ATP per glucose.</td></tr>
+    <tr><td>9</td><td>Mixing enzymes of alcoholic vs lactic fermentation.</td><td>Alcoholic: pyruvic acid decarboxylase + alcohol dehydrogenase; lactic: lactate dehydrogenase.</td></tr>
+    <tr><td>10</td><td>Assuming oxygen is used from the beginning.</td><td>O₂ is terminal acceptor; its presence drives the whole aerobic process.</td></tr>
+    <tr><td>11</td><td>Calling pyruvate oxidation part of glycolysis.</td><td>Pyruvate enters mitochondrial matrix and undergoes oxidative decarboxylation by PDH.</td></tr>
+    <tr><td>12</td><td>Forgetting cofactors in link reaction.</td><td>PDH reaction needs CoA, NAD⁺, and Mg²⁺.</td></tr>
+    <tr><td>13</td><td>Wrong Krebs start molecule.</td><td>Acetyl group condenses with OAA and water to form citric acid; enzyme citrate synthase.</td></tr>
+    <tr><td>14</td><td>Wrong GTP step.</td><td>GTP forms during succinyl-CoA → succinic acid.</td></tr>
+    <tr><td>15</td><td>Wrong FADH₂ step.</td><td>FADH₂ forms during succinic acid oxidation.</td></tr>
+    <tr><td>16</td><td>Wrong ATP yield from NADH/FADH₂.</td><td>NCERT convention: NADH = 3 ATP; FADH₂ = 2 ATP.</td></tr>
+    <tr><td>17</td><td>Thinking ATP balance is always exact in living systems.</td><td>38 ATP is theoretical and based on assumptions.</td></tr>
+    <tr><td>18</td><td>Forgetting proton count through ATP synthase.</td><td>For each ATP, 4H⁺ pass through F₀ into matrix.</td></tr>
+    <tr><td>19</td><td>Calling respiration only catabolic.</td><td>It is amphibolic because intermediates are used in both breakdown and synthesis.</td></tr>
+    <tr><td>20</td><td>RQ confusion.</td><td>Carbohydrate RQ = 1; fat RQ < 1, tripalmitin ≈ 0.7; protein ≈ 0.9.</td></tr>
+  </table>
+
+  <h2>15. Last-Minute One-Line Drill</h2>
+  <div class="grid">
+    <div class="card"><b>Glycolysis:</b> Glucose → 2 pyruvate + net 2 ATP + 2 NADH in cytoplasm.</div>
+    <div class="card"><b>Fermentation:</b> Regenerates NAD⁺ under anaerobic conditions; net ATP remains 2.</div>
+    <div class="card"><b>Link reaction:</b> 2 pyruvate → 2 acetyl-CoA + 2 CO₂ + 2 NADH.</div>
+    <div class="card"><b>Krebs per glucose:</b> 6 NADH + 2 FADH₂ + 2 GTP/ATP + 4 CO₂.</div>
+    <div class="card"><b>ETS:</b> NADH/FADH₂ energy → proton gradient → ATP synthase → ATP.</div>
+    <div class="card"><b>Oxygen:</b> final hydrogen/electron acceptor, reduced to water.</div>
+  </div>
+</div>
+</body>
+</html>
